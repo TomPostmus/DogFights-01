@@ -20,7 +20,7 @@ if (demo_players != undefined) {
 		
 		} else if (demo_players[i].motion_planner.root) { // if cyclic path was generated and motion planner tree has not been canceled
 		
-			motion_planner_update_cyclic_path(demo_players[i].motion_planner, cyclic_paths[i]) // update cyclic path
+			//motion_planner_update_cyclic_path(demo_players[i].motion_planner, cyclic_paths[i]) // update cyclic path
 		
 		}
 		
