@@ -14,16 +14,16 @@ function rrt_branch_copy(_branch, _parent) {
 	return _branch_copy
 }
 
-/// @description Insert a path into motion planner, based on a reference path
+/// @description Insert a path into motion planner, based on a generator path
 /// @param {obj_ai_motion_planner} motion_planner The motion planner to insert path in
-/// @param {ds_list} ref_path The reference path from which to copy elements
+/// @param {AIRRTBranch[]} path_generator Array of RRT elements that generates the path
 /// @context obj_demo_ai_rrt_path
-function motion_planner_insert_rrt_path(_motion_planner, _ref_path) {
+function motion_planner_insert_rrt_path(_motion_planner, _path_generator) {
 
 	// Build tree from path
-	_motion_planner.initialize(rrt_branch_copy(_ref_path[|0], undefined))
-	for (var i = 1; i < ds_list_size(_ref_path); i ++)
-		_motion_planner.add_element(rrt_branch_copy(_ref_path[|i], _motion_planner.elements[|i-1]))
+	_motion_planner.initialize(rrt_branch_copy(_path_generator[0], undefined))
+	for (var i = 1; i < array_length(_path_generator); i ++)
+		_motion_planner.add_element(rrt_branch_copy(_path_generator[i], _motion_planner.elements[|i-1]))
 	
 	_motion_planner.compute_path_flow() // compute path as single branch
 
@@ -33,6 +33,7 @@ function motion_planner_insert_rrt_path(_motion_planner, _ref_path) {
 /// @param {obj_ai_motion_planner} motion_planner The motion planner to insert path in
 /// @param {ds_list} ref_path The reference path from which to copy elements
 /// @context obj_demo_ai_rrt_path
+// TODO: refactor for array-based generator path
 function motion_planner_update_cyclic_path(_motion_planner, _ref_path) {
 	
 	var _branches_to_add = ds_list_size(_ref_path) - ds_list_size(_motion_planner.elements)
@@ -51,26 +52,44 @@ function motion_planner_update_cyclic_path(_motion_planner, _ref_path) {
 
 }
 
+linear_path_generators = array_create(0)
 cyclic_path_generators = array_create(0) // list of functions that generate a path from an x, y, th position
 
-// Slalom
-array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
-	
-	var _path = ds_list_create()
-	ds_list_add(_path, new AIRRTBranchRoot(_body_x, _body_y, _body_th))
-	
-	ds_list_add(_path, new AIRRTBranchTurn(_path[|ds_list_size(_path)-1], 90))
-	
-	//repeat(8) {
-	//	ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
-	//	ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-	//	ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-	//	ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
-	//}
+// Single-element paths
+var _arc_left_forward = [new AIRRTBranchRoot(64, 64, 0)]
+_arc_left_forward[1] = new AIRRTBranchArc(_arc_left_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_LEFT)
+array_push(linear_path_generators, _arc_left_forward)
 
-	return _path
+var _arc_right_forward = [new AIRRTBranchRoot(64, 128, 0)]
+_arc_right_forward[1] = new AIRRTBranchArc(_arc_right_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT)
+array_push(linear_path_generators, _arc_right_forward)
+
+var _arc_left_backward = [new AIRRTBranchRoot(192, 64, 0)]
+_arc_left_backward[1] = new AIRRTBranchArc(_arc_left_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_LEFT)
+array_push(linear_path_generators, _arc_left_backward)
+
+var _arc_right_backward = [new AIRRTBranchRoot(192, 128, 0)]
+_arc_right_backward[1] = new AIRRTBranchArc(_arc_right_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT)
+array_push(linear_path_generators, _arc_right_backward)
+
+// Slalom
+//array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
 	
-})
+//	var _path = ds_list_create()
+//	ds_list_add(_path, new AIRRTBranchRoot(_body_x, _body_y, _body_th))
+	
+//	ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
+	
+//	repeat(8) {
+//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
+//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
+//	}
+
+//	return _path
+	
+//})
 
 // Straight, U-turn, Straight, U-turn
 //array_push(cyclic_path_generators, function(_body_x, _body_y, _body_th) {
@@ -114,8 +133,12 @@ array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
 //	return _path
 //})
 
-number_of_paths = array_length(cyclic_path_generators)
+number_of_paths = array_length(linear_path_generators) + array_length(cyclic_path_generators)
 cyclic_paths = array_create(0)
+
+// Linear path respawn
+linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0) // respawn timer after completing linear path
+linear_path_respawn_frames = 120 // after how many frames to respawn character
 
 /// @function start()
 /// @description Starts demo
@@ -132,19 +155,21 @@ function start() {
 /// @context obj_demo_ai_astar_path
 notify_on_engine_room_start = function() {
 	
-	cyclic_paths = array_create(number_of_paths, undefined) // list of cyclic (reference) paths generated
+	linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0)
+	
+	//cyclic_paths = array_create(number_of_paths, undefined) // list of cyclic (reference) paths generated
 	
 	// Spawn demo players on spawn markers
-	for (var i = 0; i < number_of_paths; i ++) {
+	//for (var i = 0; i < number_of_paths; i ++) {
 		
-		var _marker = instance_find(obj_marker_spawn_player, i)
+	//	var _marker = instance_find(obj_marker_spawn_player, i)
 		
-		if (instance_exists(_marker)) {
-			var _character = obj_spawns_controller.spawn_character(_marker.x, _marker.y, _marker.image_angle)
-			demo_players[i].character = _character // assign to player
-		}
+	//	if (instance_exists(_marker)) {
+	//		var _character = obj_spawns_controller.spawn_character(_marker.x, _marker.y, _marker.image_angle)
+	//		demo_players[i].character = _character // assign to player
+	//	}
 		
-	}
+	//}
 	
 	obj_viewport_controller.set_viewport_overview_mode(0) // set overview mode of viewport
 	

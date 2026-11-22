@@ -17,29 +17,24 @@ if (!root || sm_state == "done") {
 		else 
 			rrt_walk_timer --
 			
-		// Base input
-		move_input = root.gear
-		turn_input = root.gear * root.steering
-			
-		// Determine move input per type of element
+		// Compute steering and center offsets and completion parameters
 		var _steering_offset = 0 // offset from element angle to steering, left is positive, right negative
 		var _center_offset = 0 // offset from center of path line
 		var _line_completion = 0 // distance walked over line/arc
 		var _line_length = 0 // length of straight or arc
 		var _angular_completion = 0
+		var _angular_length = 0 // length of turn element in degrees
 		
-		if (root.type == RRT_TYPE.ROOT) {
-			rrt_branch_completed = true
-		} else if (root.type == RRT_TYPE.TURN) { // execute turn
+		if (root.type == RRT_TYPE.TURN) {
+			
 			turn_input = root.steering // turn input is gear-independent for turn element
-			_center_offset = point_distance(body_x, body_y, root.x, root.y)
-					
-			// check completion
-			var _completion_tolerance = 3 // completion tolerance (in degrees) on when turn is considered to be completed
-			if (abs(angle_difference(root.th, body_th)) < _completion_tolerance) {
-				rrt_branch_completed = true
-			}
+			_center_offset = point_distance(body_x, body_y, root.x_begin, root.y_begin)
+			
+			_angular_completion = root.steering * angle_difference(body_th, root.th_begin)
+			_angular_length = root.turn_ang_len
+			
 		} else if (root.type == RRT_TYPE.STRAIGHT) {
+			
 			var _to_player_dir = point_direction(root.x_begin, root.y_begin, body_x, body_y) // direction and distance from line base to player
 			var _to_player_dist = point_distance(root.x_begin, root.y_begin, body_x, body_y)
 			
@@ -49,17 +44,8 @@ if (!root || sm_state == "done") {
 			_line_completion = root.gear * lengthdir_x(_to_player_dist,  angle_difference(_to_player_dir, root.th)) // progression on line (treat this lengthdir_x as cosine)
 			_line_length = RRT_STRAIGHT_LEN
 			
-			// RRT path abortion
-			//  || _progression > RRT_STRAIGHT_LEN + _abortion_tolerance
-			//if (_progression < -_abortion_tolerance)
-			//	_abort = true
-				
-			// check completion
-			//var _completion_tolerance = 1 // tolerance (in pixels) on when line is considered to be completed
-			//if (_line_completion >=  max(0, RRT_STRAIGHT_LEN - _completion_tolerance)) { // if progression exceeds is on line segment length
-			//	rrt_branch_completed = true
-			//}
-		} else if (root.type == RRT_TYPE.ARC) {				
+		} else if (root.type == RRT_TYPE.ARC) {		
+			
 			var _center_to_player_dist = point_distance(root.center_x, root.center_y, body_x, body_y) // distance and direction from arc center to player
 			var _center_to_player_dir =  point_direction(root.center_x, root.center_y, body_x, body_y)
 			
@@ -70,34 +56,42 @@ if (!root || sm_state == "done") {
 			_line_completion = root.gear * degtorad(_completed_arc_angle) * RRT_R // completion over arc
 			_line_length = degtorad(RRT_ARC_LEN) * RRT_R
 			
-			// RRT path abortion
-			//var _abrt_angle_tolerance = 10 // tolerance in degrees for arc angle progression
-			// || _progression > RRT_ARC_LEN + _abrt_angle_tolerance
-			//if ( _line_completion < -_abrt_angle_tolerance )
-			//	_abort = true
-				
-			// check completion
-			//var _completion_tolerance = 4 // tolerance on when path element is considered to be completed
-			//if (_line_completion >= RRT_ARC_LEN - _completion_tolerance) {
-			//	rrt_branch_completed = true
-			//}
-		}
+		}		
 		
-		// Check thresholds for center and steering offsets
+		// Base input
+		move_input = root.gear
+		turn_input = root.gear * root.steering
+		
+		
+		
+		// Check tolerance thresholds for center and steering offsets
 		var _center_offset_tolerance = 10 // center offset threshold over which to abort path
 		var _steering_offset_tolerance = 20 // steering offset threshold
 		if (abs(_center_offset) > _center_offset_tolerance
 		 || abs(_steering_offset) > _steering_offset_tolerance)
 			_abort = true
 			
-		// Check threshold for negative line completion
+		// Check tolerance threshold for negative line completion
 		if (_line_completion < -_center_offset_tolerance) // in case line completion goes negative, and is below center offset tolerance
 			_abort = true
 		
-		// Check completion threshold for positive line completion
-		var _line_completion_tolerance = 1
-		if (_line_completion > _line_length - _line_completion_tolerance)
+		// Check completion threshold for positive completion
+		if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
+			
+			var _line_completion_tolerance = 5
+			if (_line_completion > _line_length - _line_completion_tolerance)
+				rrt_branch_completed = true
+			
+		} else if (root.type == RRT_TYPE.TURN) {
+		
+			var _angular_completion_tolerance = 1
+			if (_angular_completion > _angular_length - _angular_completion_tolerance)
+				rrt_branch_completed = true
+			
+		
+		} else if (root.type == RRT_TYPE.ROOT) {
 			rrt_branch_completed = true
+		}
 		
 		if (rrt_branch_completed) {
 		
