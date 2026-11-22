@@ -186,9 +186,11 @@ function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @description Create an straight element for the RRT
-function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructor {
+function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AITreeElement(_parent) constructor {
 
 	type = RRT_TYPE.STRAIGHT
+	
+	length = _length
 	
 	gear = _gear
 	steering = 0
@@ -202,8 +204,8 @@ function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructo
 	/// @context AIRRTBranchTurn
 	compute_endpoint = function() {
 	
-		x = x_begin + lengthdir_x(gear * RRT_STRAIGHT_LEN, th_begin)
-		y = y_begin + lengthdir_y(gear * RRT_STRAIGHT_LEN, th_begin)
+		x = x_begin + lengthdir_x(gear * length, th_begin)
+		y = y_begin + lengthdir_y(gear * length, th_begin)
 		th = th_begin	
 	
 	}
@@ -211,7 +213,7 @@ function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructo
 	compute_endpoint()	
 	
 	// Compute G cost
-	var _time = RRT_STRAIGHT_LEN / RRT_V // est. time (in steps) to complete element
+	var _time = length / RRT_V // est. time (in steps) to complete element
 	var _analogous_dist = _time * RRT_V // distance analogous to time if player were to walk in a straight line in _time time. This is to keep G cost distance-based and consistent between all element types, and comparable to distance-based H cost
 	g_cost = _parent.g_cost + _analogous_dist + RRT_GEARSHIFT_PEN * abs(_parent.gear - gear) + RRT_STEERSHIFT_PEN * abs(_parent.steering - steering) + RRT_REVERSE_PEN * (gear < 0) // compute G cost (in A* terms) for this element based on base G cost from parent
 	
@@ -263,9 +265,11 @@ function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructo
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @param {int} steering Whether to go left (1) or right (-1)
 /// @description Create an arc element for the RRT
-function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) constructor {
+function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AITreeElement(_parent) constructor {
 
 	type = RRT_TYPE.ARC
+	
+	arc_length = _arc_length
 	
 	gear = _gear
 	steering = _steering
@@ -281,16 +285,16 @@ function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) cons
 	
 		center_x = x_begin + lengthdir_x(RRT_R, th_begin + steering * 90) // center position of arc
 		center_y = y_begin + lengthdir_y(RRT_R, th_begin + steering * 90) // either left or right from start pos (depending on left or right steering)
-		x = center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + gear * steering * RRT_ARC_LEN)
-		y = center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + gear * steering * RRT_ARC_LEN)
-		th = th_begin + gear * steering * RRT_ARC_LEN
+		x = center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + gear * steering * arc_length)
+		y = center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + gear * steering * arc_length)
+		th = th_begin + gear * steering * arc_length
 	
 	}
 	
 	compute_endpoint()
 	
 	// Compute G cost
-	var _time = RRT_ARC_LEN / 360 * RRT_TURN_TIME // est. time (in steps) to complete element
+	var _time = arc_length / 360 * RRT_TURN_TIME // est. time (in steps) to complete element
 	var _analogous_dist = _time * RRT_V // distance analogous to time if player were to walk in a straight line in _time time. This is to keep G cost distance-based and consistent between all element types, and comparable to distance-based H cost
 	g_cost = _parent.g_cost + _analogous_dist * 0.5 + RRT_GEARSHIFT_PEN * abs(_parent.gear - gear) + RRT_STEERSHIFT_PEN * abs(_parent.steering - steering) // compute G cost (in A* terms) for this element based on base G cost from parent
 	
@@ -303,8 +307,8 @@ function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) cons
 		var _last_iter = false
 			
 		while (true) {
-			if (abs(_d_end) > RRT_ARC_LEN) {
-				_d_end = gear * steering * RRT_ARC_LEN // cap at length
+			if (abs(_d_end) > arc_length) {
+				_d_end = gear * steering * arc_length // cap at length
 				_last_iter = true
 			}
 		

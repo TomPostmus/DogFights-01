@@ -42,7 +42,7 @@ if (!root || sm_state == "done") {
 			_center_offset = -lengthdir_y(_to_player_dist, angle_difference(_to_player_dir, root.th)) // offset of player from line (treat this lengthdir_y as a sin())
 			
 			_line_completion = root.gear * lengthdir_x(_to_player_dist,  angle_difference(_to_player_dir, root.th)) // progression on line (treat this lengthdir_x as cosine)
-			_line_length = RRT_STRAIGHT_LEN
+			_line_length = root.length
 			
 		} else if (root.type == RRT_TYPE.ARC) {		
 			
@@ -54,7 +54,7 @@ if (!root || sm_state == "done") {
 			
 			var _completed_arc_angle = root.steering * angle_difference(_center_to_player_dir, root.th_begin - root.steering * 90) // the angular portion of the arc it has completed
 			_line_completion = root.gear * degtorad(_completed_arc_angle) * RRT_R // completion over arc
-			_line_length = degtorad(RRT_ARC_LEN) * RRT_R
+			_line_length = degtorad(root.arc_length) * RRT_R
 			
 		}		
 		

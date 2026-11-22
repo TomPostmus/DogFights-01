@@ -56,21 +56,37 @@ linear_path_generators = array_create(0)
 cyclic_path_generators = array_create(0) // list of functions that generate a path from an x, y, th position
 
 // Single-element paths
-var _arc_left_forward = [new AIRRTBranchRoot(64, 64, 0)]
-_arc_left_forward[1] = new AIRRTBranchArc(_arc_left_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_LEFT)
+var _straight_forward =  [new AIRRTBranchRoot(128, 64, 0)]
+_straight_forward[1] = new AIRRTBranchStraight(_straight_forward[0], RRT_GEAR_FORWARD, 64)
+array_push(linear_path_generators, _straight_forward)
+
+var _straight_backward =  [new AIRRTBranchRoot(128, 128, 0)]
+_straight_backward[1] = new AIRRTBranchStraight(_straight_backward[0], RRT_GEAR_BACKWARD, 64)
+array_push(linear_path_generators, _straight_backward)
+
+var _arc_left_forward = [new AIRRTBranchRoot(64, 256, 0)]
+_arc_left_forward[1] = new AIRRTBranchArc(_arc_left_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_LEFT, 90)
 array_push(linear_path_generators, _arc_left_forward)
 
-var _arc_right_forward = [new AIRRTBranchRoot(64, 128, 0)]
-_arc_right_forward[1] = new AIRRTBranchArc(_arc_right_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT)
+var _arc_right_forward = [new AIRRTBranchRoot(64, 320, 0)]
+_arc_right_forward[1] = new AIRRTBranchArc(_arc_right_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT, 90)
 array_push(linear_path_generators, _arc_right_forward)
 
-var _arc_left_backward = [new AIRRTBranchRoot(192, 64, 0)]
-_arc_left_backward[1] = new AIRRTBranchArc(_arc_left_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_LEFT)
+var _arc_left_backward = [new AIRRTBranchRoot(192, 256, 0)]
+_arc_left_backward[1] = new AIRRTBranchArc(_arc_left_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_LEFT, 90)
 array_push(linear_path_generators, _arc_left_backward)
 
-var _arc_right_backward = [new AIRRTBranchRoot(192, 128, 0)]
-_arc_right_backward[1] = new AIRRTBranchArc(_arc_right_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT)
+var _arc_right_backward = [new AIRRTBranchRoot(192, 320, 0)]
+_arc_right_backward[1] = new AIRRTBranchArc(_arc_right_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT, 90)
 array_push(linear_path_generators, _arc_right_backward)
+
+var _turn_left =  [new AIRRTBranchRoot(320, 64, 0)]
+_turn_left[1] = new AIRRTBranchTurn(_turn_left[0], 90)
+array_push(linear_path_generators, _turn_left)
+
+var _turn_right =  [new AIRRTBranchRoot(320, 128, 0)]
+_turn_right[1] = new AIRRTBranchTurn(_turn_right[0], -90)
+array_push(linear_path_generators, _turn_right)
 
 // Slalom
 //array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
