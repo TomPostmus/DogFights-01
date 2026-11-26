@@ -12,10 +12,12 @@ if (!root || sm_state == "done") {
 		var _abortion_tolerance = 10 // deviation distance from current element, from which to abort path
 	
 		// Check timer for completing element
-		//if (rrt_walk_timer <= 0)
-		//	_abort = true // maximal time for completing element elapsed, abort RRT tree
-		//else 
-		//	rrt_walk_timer --
+		if (control_walk_timer_enabled) {
+			if (control_walk_timer <= 0)
+				_abort = true // maximal time for completing element elapsed, abort RRT tree
+			else 
+				control_walk_timer --
+		}
 			
 		// Compute steering and center offsets and completion parameters
 		control_steering_offset = 0
@@ -57,32 +59,7 @@ if (!root || sm_state == "done") {
 			
 		}
 		
-		// Base input
-		//move_input = root.gear
-		//turn_input = root.steering
-		
-		//// Steering correction
-		//var _steering_correction_tolerance = 10
-		//if (abs(control_steering_offset) > _steering_correction_tolerance) {
-		//	//if (root.type == RRT_TYPE.ARC) {
-		//	//	var _inside_arc = control_steering_offset
-		//	//}
-		//	turn_input = -root.steering
-		//}
-		
-		//// Center offset correction
-		//var _center_offset_correction_tolerance = 5
-		//if (abs(control_center_offset) > _center_offset_correction_tolerance) {
-		//	if (root.type == RRT_TYPE.ARC) {
-		//		var _inside_arc = sign(control_center_offset) == (root.gear * root.steering)
-		//		if (_inside_arc) {
-		//			turn_input = 0 // move straight until within offset correction tolerance again
-		//		} else {
-					
-		//		}
-		//	}
-		//}
-		
+		// Base input		
 		move_input = root.gear
 		turn_input = root.steering
 		
@@ -93,10 +70,12 @@ if (!root || sm_state == "done") {
 		
 		// Check arbortion tolerance thresholds for center and steering offsets
 		var _center_offset_tolerance = 10 // center offset threshold over which to abort path
+		if (control_center_offset_abortion && abs(control_center_offset) > _center_offset_tolerance)
+			_abort = true
+			
 		var _steering_offset_tolerance = 20 // steering offset threshold
-		//if (abs(control_center_offset) > _center_offset_tolerance
-		// || abs(control_steering_offset) > _steering_offset_tolerance)
-		//	_abort = true
+		if (control_steering_offset_abortion && abs(control_steering_offset) > _steering_offset_tolerance)
+			_abort = true
 			
 		// Check abortion tolerance threshold for negative line completion
 		if (_line_completion < -_center_offset_tolerance) // in case line completion goes negative, and is below center offset tolerance
@@ -138,7 +117,7 @@ if (!root || sm_state == "done") {
 		
 			// Lower completion flag, reset timer
 			rrt_branch_completed = false 
-			rrt_walk_timer = rrt_walk_maxtime
+			control_walk_timer = control_walk_maxtime
 	
 		}
 	

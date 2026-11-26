@@ -27,7 +27,12 @@ sm_h_cost_threshold = 10
 
 // RRT Control
 control_steering_offset = 0 // offset from element angle to steering, left is positive, right negative
+control_steering_offset_abortion = false // whether steering offset abortion is enabled
 control_center_offset = 0 // offset from center of path line, left is positive, right negative
+control_center_offset_abortion = false // whether center offset abortion is enabled
+control_walk_timer_enabled = false
+control_walk_maxtime = 80 // how many steps maximally to wait for completing element
+control_walk_timer = control_walk_maxtime // timer for keeping completion time of element in check
 
 // RRT (Rapid Random Tree) layer properties
 //rrt_curbranch = undefined // current RRT* branch we're walking
@@ -39,8 +44,6 @@ control_center_offset = 0 // offset from center of path line, left is positive, 
 rrt_branch_completed = false // whether current branch we're walking has been completed
 	// TODO: make rrt_branch_completed local in Step?
 rrt_max_size = 200 // maximum size tree can grow to
-rrt_walk_maxtime = 80 // how many steps maximally to wait for completing element
-rrt_walk_timer = rrt_walk_maxtime // timer for keeping completion time of element in check
 
 //rrt_straight_len = 20 // lengths of straight and arc elements tree is built with
 //rrt_arc_len = 20
