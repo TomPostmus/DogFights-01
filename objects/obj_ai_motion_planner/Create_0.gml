@@ -35,18 +35,9 @@ control_walk_maxtime = 80 // how many steps maximally to wait for completing ele
 control_walk_timer = control_walk_maxtime // timer for keeping completion time of element in check
 
 // RRT (Rapid Random Tree) layer properties
-//rrt_curbranch = undefined // current RRT* branch we're walking
-//rrt_path = ds_list_create() // list of branches representing path to minimal cost branch
-//rrt_branches = ds_list_create() // all branches of RRT
-//rrt_branches_open = ds_list_create() // list of branches that are still open, no connections at end point yet
-//rrt_gearshift_pen = 0 // penalty variables in G cost for gearshift or steershift between RRT node and its parent. The higher the shift penalties, the more it preserves momentum.
-//rrt_steershift_pen = 0
 rrt_branch_completed = false // whether current branch we're walking has been completed
 	// TODO: make rrt_branch_completed local in Step?
 rrt_max_size = 200 // maximum size tree can grow to
-
-//rrt_straight_len = 20 // lengths of straight and arc elements tree is built with
-//rrt_arc_len = 20
 
 /// @description Explore motion possibilities from a branch and add as new branches
 explore_branch = function(_branch) {
@@ -131,18 +122,6 @@ compute_h_cost = function(_branch) {
 		_branch.h_cost = cost_field(_branch.x, _branch.y, _branch.th)
 	
 }
-
-/// @description Recenter RRT on body 3D position
-/// @context obj_ai_motion_planner
-//recenter_rrt_on_body = function(_body_x, _body_y, _body_th) {
-	
-//	var _x_delta = _body_x - root.x_begin // difference between root coordinates and body coordinates
-//	var _y_delta = _body_y - root.y_begin
-//	var _th_delta = angle_difference(_body_th, root.th_begin)
-
-//	for (var i = 0; i < ds_list_size(elements); i ++)
-//		elements[|i].move(_x_delta, _y_delta, _th_delta)
-//}
 
 function rrt_branch(_parent, _x, _y, _th) constructor { // parent constructor for branch object
 	parent = _parent
