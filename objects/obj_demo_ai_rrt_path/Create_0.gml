@@ -72,13 +72,13 @@ var _arc_right_forward = [new AIRRTBranchRoot(64, 320, 0)]
 _arc_right_forward[1] = new AIRRTBranchArc(_arc_right_forward[0], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT, 90)
 array_push(linear_path_generators, _arc_right_forward)
 
-var _arc_left_backward = [new AIRRTBranchRoot(192, 256, 0)]
-_arc_left_backward[1] = new AIRRTBranchArc(_arc_left_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_LEFT, 90)
-array_push(linear_path_generators, _arc_left_backward)
-
-var _arc_right_backward = [new AIRRTBranchRoot(192, 320, 0)]
+var _arc_right_backward = [new AIRRTBranchRoot(192, 256, 0)]
 _arc_right_backward[1] = new AIRRTBranchArc(_arc_right_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT, 90)
 array_push(linear_path_generators, _arc_right_backward)
+
+var _arc_left_backward = [new AIRRTBranchRoot(192, 320, 0)]
+_arc_left_backward[1] = new AIRRTBranchArc(_arc_left_backward[0], RRT_GEAR_BACKWARD, RRT_STEERING_LEFT, 90)
+array_push(linear_path_generators, _arc_left_backward)
 
 var _turn_left =  [new AIRRTBranchRoot(320, 64, 0)]
 _turn_left[1] = new AIRRTBranchTurn(_turn_left[0], 90)

@@ -27,7 +27,6 @@ if (!root || sm_state == "done") {
 		
 		if (root.type == RRT_TYPE.TURN) {
 			
-			turn_input = root.steering // turn input is gear-independent for turn element
 			_center_offset = point_distance(body_x, body_y, root.x_begin, root.y_begin)
 			
 			_angular_completion = root.steering * angle_difference(body_th, root.th_begin)
@@ -49,20 +48,18 @@ if (!root || sm_state == "done") {
 			var _center_to_player_dist = point_distance(root.center_x, root.center_y, body_x, body_y) // distance and direction from arc center to player
 			var _center_to_player_dir =  point_direction(root.center_x, root.center_y, body_x, body_y)
 			
-			_steering_offset = angle_difference(body_th, _center_to_player_dir + root.steering * 90)
-			_center_offset = (RRT_R - _center_to_player_dist) * root.steering
+			_steering_offset = angle_difference(body_th, _center_to_player_dir + root.gear * root.steering * 90)
+			_center_offset = (RRT_R - _center_to_player_dist) * root.gear * root.steering
 			
-			var _completed_arc_angle = root.steering * angle_difference(_center_to_player_dir, root.th_begin - root.steering * 90) // the angular portion of the arc it has completed
-			_line_completion = root.gear * degtorad(_completed_arc_angle) * RRT_R // completion over arc
+			var _completed_arc_angle = root.steering * angle_difference(_center_to_player_dir, root.th_begin - root.gear * root.steering * 90) // the angular portion of the arc it has completed
+			_line_completion = degtorad(_completed_arc_angle) * RRT_R // completion over arc
 			_line_length = degtorad(root.arc_length) * RRT_R
 			
 		}		
 		
 		// Base input
 		move_input = root.gear
-		turn_input = root.gear * root.steering
-		
-		
+		turn_input = root.steering		
 		
 		// Check tolerance thresholds for center and steering offsets
 		var _center_offset_tolerance = 10 // center offset threshold over which to abort path

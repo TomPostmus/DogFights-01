@@ -283,11 +283,11 @@ function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AI
 	/// @context AIRRTBranchTurn
 	compute_endpoint = function() {
 	
-		center_x = x_begin + lengthdir_x(RRT_R, th_begin + steering * 90) // center position of arc
-		center_y = y_begin + lengthdir_y(RRT_R, th_begin + steering * 90) // either left or right from start pos (depending on left or right steering)
-		x = center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + gear * steering * arc_length)
-		y = center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + gear * steering * arc_length)
-		th = th_begin + gear * steering * arc_length
+		center_x = x_begin + lengthdir_x(RRT_R, th_begin + gear * steering * 90) // center position of arc
+		center_y = y_begin + lengthdir_y(RRT_R, th_begin + gear * steering * 90) // either left or right from start pos (depending on left or right steering)
+		x = center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * arc_length)
+		y = center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * arc_length)
+		th = th_begin + steering * arc_length
 	
 	}
 	
@@ -303,27 +303,27 @@ function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AI
 	draw = function() {
 		var _precision = 10 // precision in degrees of arc drawing
 		var _d_start = 0 // start of line segment
-		var _d_end = gear * steering * _precision // end of line segment
+		var _d_end = _precision // end of line segment
 		var _last_iter = false
 			
 		while (true) {
-			if (abs(_d_end) > arc_length) {
-				_d_end = gear * steering * arc_length // cap at length
+			if (_d_end > arc_length) {
+				_d_end = arc_length // cap at length
 				_last_iter = true
 			}
 		
 			draw_line_width( // draw line segment
-				center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + _d_start), // draw from center
-				center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + _d_start),
-				center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + _d_end),
-				center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + _d_end), 1
+				center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * _d_start), // draw from center
+				center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * _d_start),
+				center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * _d_end),
+				center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * _d_end), 1
 			)
 					
 			if (_last_iter)
 				break
 			
-			_d_start += gear * steering * _precision
-			_d_end += gear * steering * _precision		
+			_d_start += _precision
+			_d_end += _precision		
 		}
 	}
 	
