@@ -84,9 +84,12 @@ if (!root || sm_state == "done") {
 		//}
 		
 		move_input = root.gear
+		turn_input = root.steering
 		
-		var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
-		turn_input = clamp(round(_error), -1, 1)
+		if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
+			var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
+			turn_input = clamp(round(_error), -1, 1)
+		}
 		
 		// Check arbortion tolerance thresholds for center and steering offsets
 		var _center_offset_tolerance = 10 // center offset threshold over which to abort path

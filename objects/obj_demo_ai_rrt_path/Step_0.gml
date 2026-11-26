@@ -32,6 +32,33 @@ if (demo_players != undefined) {
 	
 	}
 	
+	// Spawn players for cyclic paths
+	for (var i = 0; i < array_length(cyclic_path_generators); i ++) {
+		
+		var _player = demo_players[array_length(linear_path_generators)+i]
+		if (!instance_exists(_player.motion_planner))
+			continue
+			
+		var _path = cyclic_path_generators[i]
+		
+		// Spawn character at begin of path
+		if (!instance_exists(_player.character)) {
+		
+			var _character = obj_spawns_controller.spawn_character(
+				_path[0].x_begin, _path[0].y_begin, _path[0].th_begin)
+			_player.character = _character // assign to player
+			
+			motion_planner_insert_rrt_path(_player.motion_planner, _path) // insert path into player's motion planner	
+		
+		// Continuously update cyclic path
+		} else if (_player.motion_planner.root) {
+		
+			//motion_planner_update_cyclic_path(_player.motion_planner, _path)
+		
+		}
+	
+	}
+	
 	//instance_exists(demo_player.character) && instance_exists(demo_player.character.body) && instance_exists(demo_player.motion_planner)
 	//for (var i = 0; i < number_of_paths; i ++) {
 		

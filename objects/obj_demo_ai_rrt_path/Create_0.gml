@@ -31,19 +31,20 @@ function motion_planner_insert_rrt_path(_motion_planner, _path_generator) {
 
 /// @description Append copies of traversed branches to end of motion planner path to keep path cyclic
 /// @param {obj_ai_motion_planner} motion_planner The motion planner to insert path in
-/// @param {ds_list} ref_path The reference path from which to copy elements
+/// @param {AIRRTBranch[]} path_generator Array of RRT elements that generates the path
 /// @context obj_demo_ai_rrt_path
 // TODO: refactor for array-based generator path
-function motion_planner_update_cyclic_path(_motion_planner, _ref_path) {
+function motion_planner_update_cyclic_path(_motion_planner, _path_generator) {
 	
-	var _branches_to_add = ds_list_size(_ref_path) - ds_list_size(_motion_planner.elements)
+	var _generator_length = array_length(_path_generator)
+	var _current_length = ds_list_size(_motion_planner.elements)
+	var _branches_to_add = _generator_length - _current_length
 
 	if (_branches_to_add > 0) {
 		
-		for (var i = ds_list_size(_motion_planner.elements) - 1; i < ds_list_size(_ref_path); i ++) {
-		
-			_motion_planner.add_element(rrt_branch_copy(_ref_path[|i], _motion_planner.elements[|i-1]))
-		
+		for (var i = 0; i < _branches_to_add; i ++) {
+			var _index = _current_length + i mod _generator_length // index in generator path
+			_motion_planner.add_element(rrt_branch_copy(_path_generator[_index], _motion_planner.elements[|_index-1]))
 		}
 		
 		_motion_planner.compute_path_flow() // compute path as single branch
@@ -52,8 +53,8 @@ function motion_planner_update_cyclic_path(_motion_planner, _ref_path) {
 
 }
 
-linear_path_generators = array_create(0)
-cyclic_path_generators = array_create(0) // list of functions that generate a path from an x, y, th position
+linear_path_generators = array_create(0) // array of arrays that represent paths, used as generators in above functions
+cyclic_path_generators = array_create(0)
 
 // Single-element paths
 var _straight_forward =  [new AIRRTBranchRoot(128, 64, 0)]
@@ -148,6 +149,12 @@ array_push(linear_path_generators, _slalom)
 //	return _path
 
 //})
+
+var _rectangle = [new AIRRTBranchRoot(320, 320, 0)]
+repeat(4) {
+array_push(_rectangle, new AIRRTBranchStraight(_rectangle[array_length(_rectangle)-1], RRT_GEAR_FORWARD, 40))
+array_push(_rectangle, new AIRRTBranchTurn(_rectangle[array_length(_rectangle)-1], _rectangle[array_length(_rectangle)-1].th-90))}
+array_push(cyclic_path_generators, _rectangle)
 
 //// Rectangle
 //array_push(cyclic_path_generators, function(_body_x, _body_y, _body_th) {
