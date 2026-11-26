@@ -12,14 +12,14 @@ if (!root || sm_state == "done") {
 		var _abortion_tolerance = 10 // deviation distance from current element, from which to abort path
 	
 		// Check timer for completing element
-		if (rrt_walk_timer <= 0)
-			_abort = true // maximal time for completing element elapsed, abort RRT tree
-		else 
-			rrt_walk_timer --
+		//if (rrt_walk_timer <= 0)
+		//	_abort = true // maximal time for completing element elapsed, abort RRT tree
+		//else 
+		//	rrt_walk_timer --
 			
 		// Compute steering and center offsets and completion parameters
-		var _steering_offset = 0 // offset from element angle to steering, left is positive, right negative
-		var _center_offset = 0 // offset from center of path line
+		control_steering_offset = 0
+		control_center_offset = 0
 		var _line_completion = 0 // distance walked over line/arc
 		var _line_length = 0 // length of straight or arc
 		var _angular_completion = 0
@@ -27,7 +27,7 @@ if (!root || sm_state == "done") {
 		
 		if (root.type == RRT_TYPE.TURN) {
 			
-			_center_offset = point_distance(body_x, body_y, root.x_begin, root.y_begin)
+			control_center_offset = point_distance(body_x, body_y, root.x_begin, root.y_begin)
 			
 			_angular_completion = root.steering * angle_difference(body_th, root.th_begin)
 			_angular_length = root.turn_ang_len
@@ -37,8 +37,8 @@ if (!root || sm_state == "done") {
 			var _to_player_dir = point_direction(root.x_begin, root.y_begin, body_x, body_y) // direction and distance from line base to player
 			var _to_player_dist = point_distance(root.x_begin, root.y_begin, body_x, body_y)
 			
-			_steering_offset = angle_difference(body_th, root.th)
-			_center_offset = -lengthdir_y(_to_player_dist, angle_difference(_to_player_dir, root.th)) // offset of player from line (treat this lengthdir_y as a sin())
+			control_steering_offset = angle_difference(body_th, root.th)
+			control_center_offset = -lengthdir_y(_to_player_dist, angle_difference(_to_player_dir, root.th)) // offset of player from line (treat this lengthdir_y as a sin())
 			
 			_line_completion = root.gear * lengthdir_x(_to_player_dist,  angle_difference(_to_player_dir, root.th)) // progression on line (treat this lengthdir_x as cosine)
 			_line_length = root.length
@@ -48,27 +48,54 @@ if (!root || sm_state == "done") {
 			var _center_to_player_dist = point_distance(root.center_x, root.center_y, body_x, body_y) // distance and direction from arc center to player
 			var _center_to_player_dir =  point_direction(root.center_x, root.center_y, body_x, body_y)
 			
-			_steering_offset = angle_difference(body_th, _center_to_player_dir + root.gear * root.steering * 90)
-			_center_offset = (RRT_R - _center_to_player_dist) * root.gear * root.steering
+			control_steering_offset = angle_difference(body_th, _center_to_player_dir + root.gear * root.steering * 90)
+			control_center_offset = (root.arc_radius - _center_to_player_dist) * root.gear * root.steering
 			
 			var _completed_arc_angle = root.steering * angle_difference(_center_to_player_dir, root.th_begin - root.gear * root.steering * 90) // the angular portion of the arc it has completed
-			_line_completion = degtorad(_completed_arc_angle) * RRT_R // completion over arc
-			_line_length = degtorad(root.arc_length) * RRT_R
+			_line_completion = degtorad(_completed_arc_angle) * root.arc_radius // completion over arc
+			_line_length = degtorad(root.arc_length) * root.arc_radius
 			
-		}		
+		}
 		
 		// Base input
-		move_input = root.gear
-		turn_input = root.steering		
+		//move_input = root.gear
+		//turn_input = root.steering
 		
-		// Check tolerance thresholds for center and steering offsets
+		//// Steering correction
+		//var _steering_correction_tolerance = 10
+		//if (abs(control_steering_offset) > _steering_correction_tolerance) {
+		//	//if (root.type == RRT_TYPE.ARC) {
+		//	//	var _inside_arc = control_steering_offset
+		//	//}
+		//	turn_input = -root.steering
+		//}
+		
+		//// Center offset correction
+		//var _center_offset_correction_tolerance = 5
+		//if (abs(control_center_offset) > _center_offset_correction_tolerance) {
+		//	if (root.type == RRT_TYPE.ARC) {
+		//		var _inside_arc = sign(control_center_offset) == (root.gear * root.steering)
+		//		if (_inside_arc) {
+		//			turn_input = 0 // move straight until within offset correction tolerance again
+		//		} else {
+					
+		//		}
+		//	}
+		//}
+		
+		move_input = root.gear
+		
+		var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
+		turn_input = clamp(round(_error), -1, 1)
+		
+		// Check arbortion tolerance thresholds for center and steering offsets
 		var _center_offset_tolerance = 10 // center offset threshold over which to abort path
 		var _steering_offset_tolerance = 20 // steering offset threshold
-		if (abs(_center_offset) > _center_offset_tolerance
-		 || abs(_steering_offset) > _steering_offset_tolerance)
-			_abort = true
+		//if (abs(control_center_offset) > _center_offset_tolerance
+		// || abs(control_steering_offset) > _steering_offset_tolerance)
+		//	_abort = true
 			
-		// Check tolerance threshold for negative line completion
+		// Check abortion tolerance threshold for negative line completion
 		if (_line_completion < -_center_offset_tolerance) // in case line completion goes negative, and is below center offset tolerance
 			_abort = true
 		

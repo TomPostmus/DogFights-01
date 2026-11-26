@@ -25,6 +25,10 @@ path_update_frames = -1 // disable timer; handled in step upon completing RRT br
 // State machine
 sm_h_cost_threshold = 10
 
+// RRT Control
+control_steering_offset = 0 // offset from element angle to steering, left is positive, right negative
+control_center_offset = 0 // offset from center of path line, left is positive, right negative
+
 // RRT (Rapid Random Tree) layer properties
 //rrt_curbranch = undefined // current RRT* branch we're walking
 //rrt_path = ds_list_create() // list of branches representing path to minimal cost branch

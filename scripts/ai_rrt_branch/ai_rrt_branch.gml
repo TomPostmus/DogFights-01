@@ -265,11 +265,12 @@ function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AITreeE
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @param {int} steering Whether to go left (1) or right (-1)
 /// @description Create an arc element for the RRT
-function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AITreeElement(_parent) constructor {
+function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN, _arc_radius=RRT_R) : AITreeElement(_parent) constructor {
 
 	type = RRT_TYPE.ARC
 	
 	arc_length = _arc_length
+	arc_radius = _arc_radius
 	
 	gear = _gear
 	steering = _steering
@@ -283,10 +284,10 @@ function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AI
 	/// @context AIRRTBranchTurn
 	compute_endpoint = function() {
 	
-		center_x = x_begin + lengthdir_x(RRT_R, th_begin + gear * steering * 90) // center position of arc
-		center_y = y_begin + lengthdir_y(RRT_R, th_begin + gear * steering * 90) // either left or right from start pos (depending on left or right steering)
-		x = center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * arc_length)
-		y = center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * arc_length)
+		center_x = x_begin + lengthdir_x(arc_radius, th_begin + gear * steering * 90) // center position of arc
+		center_y = y_begin + lengthdir_y(arc_radius, th_begin + gear * steering * 90) // either left or right from start pos (depending on left or right steering)
+		x = center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * arc_length)
+		y = center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * arc_length)
 		th = th_begin + steering * arc_length
 	
 	}
@@ -313,10 +314,10 @@ function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN) : AI
 			}
 		
 			draw_line_width( // draw line segment
-				center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * _d_start), // draw from center
-				center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * _d_start),
-				center_x + lengthdir_x(RRT_R, th_begin - gear * steering * 90 + steering * _d_end),
-				center_y + lengthdir_y(RRT_R, th_begin - gear * steering * 90 + steering * _d_end), 1
+				center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * _d_start), // draw from center
+				center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * _d_start),
+				center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * _d_end),
+				center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * _d_end), 1
 			)
 					
 			if (_last_iter)

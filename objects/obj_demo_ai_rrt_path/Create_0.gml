@@ -88,6 +88,22 @@ var _turn_right =  [new AIRRTBranchRoot(320, 128, 0)]
 _turn_right[1] = new AIRRTBranchTurn(_turn_right[0], -90)
 array_push(linear_path_generators, _turn_right)
 
+var _slalom = [new AIRRTBranchRoot(320, 192, 0)]
+repeat(6) {
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))}
+array_push(linear_path_generators, _slalom)
+
+_slalom = [new AIRRTBranchRoot(320, 256, 0)]
+repeat(6) {
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))}
+array_push(linear_path_generators, _slalom)
+
 // Slalom
 //array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
 	
