@@ -20,10 +20,14 @@ if (demo_players != undefined) {
 			motion_planner_insert_rrt_path(_player.motion_planner, _path) // insert path into player's motion planner	
 		
 		// Check completion of path
-		} else if (!_player.motion_planner.root) {
+		} else if (!_player.motion_planner.root ||
+				  (ds_list_size(_player.motion_planner.elements) == 1 && _player.motion_planner.rrt_branch_completed)) {
 		
 			linear_path_respawn_timers[i] ++
 			if (linear_path_respawn_timers[i] >= linear_path_respawn_frames) {
+				if (_player.motion_planner.root)
+					_player.motion_planner.delete_element(_player.motion_planner.root) // reset tree
+				
 				instance_destroy(_player.character) // despawn
 				linear_path_respawn_timers[i] = 0 // reset timer
 			}

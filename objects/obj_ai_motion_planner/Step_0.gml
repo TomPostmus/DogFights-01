@@ -1,23 +1,11 @@
+// TODO: reduce cognitive complexity of this script (e.g. with more function calls, seperate controller script)
 // Compute movement
-if (!root || sm_state == "done") {
+move_input = 0 // reset movement inputs
+turn_input = 0 
 	
-	move_input = 0
-	turn_input = 0
-
-} else if (sm_state == "explore" || sm_state == "optimize" || sm_state == "freeze") {
+if (sm_state == "explore" || sm_state == "optimize" || sm_state == "freeze") {
 
 	if (body_x != undefined && body_y != undefined && body_th != undefined && root) {
-	
-		var _abort = false // abort flag for aborting RRT, e.g. in case player has drifted too far from the tree
-		var _abortion_tolerance = 10 // deviation distance from current element, from which to abort path
-	
-		// Check timer for completing element
-		if (control_walk_timer_enabled) {
-			if (control_walk_timer <= 0)
-				_abort = true // maximal time for completing element elapsed, abort RRT tree
-			else 
-				control_walk_timer --
-		}
 			
 		// Compute steering and center offsets and completion parameters
 		control_steering_offset = 0
@@ -59,13 +47,30 @@ if (!root || sm_state == "done") {
 			
 		}
 		
-		// Base input		
-		move_input = root.gear
-		turn_input = root.steering
+		// Control
+		if (!rrt_branch_completed) {
 		
-		if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
-			var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
-			turn_input = clamp(round(_error), -1, 1)
+			// Base input		
+			move_input = root.gear
+			turn_input = root.steering
+		
+			// Basic P control
+			if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
+				var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
+				turn_input = clamp(round(_error), -1, 1)
+			}
+		
+		}
+	
+		// Check abortion conditions
+		var _abort = false // abort flag for aborting RRT, e.g. in case player has drifted too far from the tree
+	
+		// Check timer for completing element
+		if (control_walk_timer_enabled) {
+			if (control_walk_timer <= 0)
+				_abort = true // maximal time for completing element elapsed, abort RRT tree
+			else 
+				control_walk_timer --
 		}
 		
 		// Check arbortion tolerance thresholds for center and steering offsets
@@ -80,6 +85,11 @@ if (!root || sm_state == "done") {
 		// Check abortion tolerance threshold for negative line completion
 		if (_line_completion < -_center_offset_tolerance) // in case line completion goes negative, and is below center offset tolerance
 			_abort = true
+	
+		// Check if abort flag was raised
+		if (_abort) {
+			delete_element(root) // destroy RRT
+		}
 		
 		// Check completion threshold for positive completion
 		if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
@@ -99,6 +109,7 @@ if (!root || sm_state == "done") {
 			rrt_branch_completed = true
 		}
 		
+		// Upon completion, try going to next branch
 		if (rrt_branch_completed) {
 		
 			// Update state machine
@@ -109,21 +120,13 @@ if (!root || sm_state == "done") {
 			
 				var _next_branch = path[|1] // next branch in path
 				reroot_at_cut(_next_branch) // reroot at next branch
-				//root.recenter(body_x, body_y, body_th) // recenter tree on body coordinates
+				
+				// Lower completion flag, reset timer
+				rrt_branch_completed = false 
+				control_walk_timer = control_walk_maxtime
 			
-			} else {			
-				_abort = true
-			}
-		
-			// Lower completion flag, reset timer
-			rrt_branch_completed = false 
-			control_walk_timer = control_walk_maxtime
+			}		
 	
-		}
-	
-		// Check if abort flag was raised
-		if (_abort) {
-			delete_element(root) // destroy RRT
 		}
 
 	}

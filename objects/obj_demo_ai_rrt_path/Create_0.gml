@@ -1,6 +1,8 @@
 // Inherit the parent event
 event_inherited();
 
+demo_players = undefined
+
 /// @description Returns a deep copy of WholeState, where children is a unique list with unique branches
 /// @returns {AIRRTBranch} The deep copied RRT branch
 /// @context obj_demo_ai_rrt_path

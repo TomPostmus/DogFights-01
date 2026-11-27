@@ -1,3 +1,4 @@
+/// @description
 event_inherited()
 
 // Inputs from player
@@ -384,27 +385,63 @@ agrid_cell = function(_lyer, _parent, _i, _j) constructor {
 // Cost field for RRT layer
 cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 	
+	if (!root) // if no grid tree, return zero cost
+		return 0
 	if (ds_list_size(path) == 0) // if no path, return zero cost
 		return 0
-				
-	var _least_distance = infinity
-	var _nearest_cell
+	
+	var _max_distance = 0
+	var _furthest_visible_cell = undefined
 	for (var i = 0; i < ds_list_size(path); i ++) {
 		var _cell = path[|i]
-					
-		var _cell_x = (_cell.i + 0.5) * AGRID_CELL_SIZE // x, y coordinates of center of cell
-		var _cell_y = (_cell.j + 0.5) * AGRID_CELL_SIZE
-					
-		var _dist = point_distance(_x, _y, _cell_x, _cell_y)
-		if (_dist < _least_distance) {
-			_least_distance = _dist
-			_nearest_cell = _cell
+		
+		var _line_collision = true
+		for (var j = 0; j < array_length(obj_ai_topology.obstr_objects); j ++) { // check line collision with current node
+			if (instance_exists(collision_line(_x, _y, _cell.x, _cell.y, obj_ai_topology.obstr_objects[j], false, false))) {
+				_line_collision = false
+				break
+			}
+		}
+		
+		if (!_line_collision) // TODO: instead of breaking upon first line collision, check every cell (later cells in A* may become unobstructed again)
+			break
+		
+		var _dist = point_distance(_x, _y, _cell.x, _cell.y)
+		if (_dist > _max_distance) {
+			_max_distance = _dist
+			_furthest_visible_cell = _cell
 		}
 	}
+	
+	if (_furthest_visible_cell) {
+		var _dir = point_direction(_x, _y, _furthest_visible_cell.x, _furthest_visible_cell.y)
+		var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
+		return _furthest_visible_cell.p_cost + _max_distance + _orientation_cost
+	}
+	
+	var _dir = point_direction(_x, _y, root.x, root.y)
+	var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
+	var _dist = point_distance(_x, _y, root.x, root.y)
+	return root.p_cost + _dist + _orientation_cost // if no cell is visible from x,y; return root's p_cost
+	
+	//var _least_distance = infinity
+	//var _nearest_cell
+	//for (var i = 0; i < ds_list_size(path); i ++) {
+	//	var _cell = path[|i]
+					
+	//	var _cell_x = (_cell.i + 0.5) * AGRID_CELL_SIZE // x, y coordinates of center of cell
+	//	var _cell_y = (_cell.j + 0.5) * AGRID_CELL_SIZE
+					
+	//	var _dist = point_distance(_x, _y, _cell_x, _cell_y)
+	//	if (_dist < _least_distance) {
+	//		_least_distance = _dist
+	//		_nearest_cell = _cell
+	//	}
+	//}
 				
-	// compute cost as distance to nearest path cell plus path cost of that cell, plus angle difference with orientation
-	var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
-	return 1 *_least_distance + 1.0 * _nearest_cell.p_cost + _orientation_cost
+	//// compute cost as distance to nearest path cell plus path cost of that cell, plus angle difference with orientation
+	//var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
+	//return 1 *_least_distance + 1.0 * _nearest_cell.p_cost + _orientation_cost
 			
 }
 		

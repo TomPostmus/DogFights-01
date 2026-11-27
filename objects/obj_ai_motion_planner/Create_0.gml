@@ -61,7 +61,7 @@ explore_branch = function(_branch) {
 		} 
 	}
 				
-	if !(_branch.steering == RRT_STEERING_LEFT && _branch.gear == RRT_GEAR_BACKWARD) {
+	if !(_branch.steering == RRT_STEERING_RIGHT && _branch.gear == RRT_GEAR_BACKWARD) {
 		var _arc_left_f = new AIRRTBranchArc(_branch, RRT_GEAR_FORWARD, RRT_STEERING_LEFT) // make forward left arc
 		if (_arc_left_f.collision_free(colslider)) {
 			add_element(_arc_left_f)
@@ -69,7 +69,7 @@ explore_branch = function(_branch) {
 		}
 	}
 				
-	if !(_branch.steering == RRT_STEERING_LEFT && _branch.gear == RRT_GEAR_FORWARD) {
+	if !(_branch.steering == RRT_STEERING_RIGHT && _branch.gear == RRT_GEAR_FORWARD) {
 		var _arc_left_b = new AIRRTBranchArc(_branch, RRT_GEAR_BACKWARD, RRT_STEERING_LEFT) // make backward left arc
 		if (_arc_left_b.collision_free(colslider)) {
 			add_element(_arc_left_b)
@@ -77,7 +77,7 @@ explore_branch = function(_branch) {
 		}
 	}
 				
-	if !(_branch.steering == RRT_STEERING_RIGHT && _branch.gear == RRT_GEAR_BACKWARD) {
+	if !(_branch.steering == RRT_STEERING_LEFT && _branch.gear == RRT_GEAR_BACKWARD) {
 		var _arc_right_f = new AIRRTBranchArc(_branch, RRT_GEAR_FORWARD, RRT_STEERING_RIGHT) // make forward right arc
 		if (_arc_right_f.collision_free(colslider)) {
 			add_element(_arc_right_f)
@@ -85,7 +85,7 @@ explore_branch = function(_branch) {
 		}
 	}
 				
-	if !(_branch.steering == RRT_STEERING_RIGHT && _branch.gear == RRT_GEAR_FORWARD) {
+	if !(_branch.steering == RRT_STEERING_LEFT && _branch.gear == RRT_GEAR_FORWARD) {
 		var _arc_right_b = new AIRRTBranchArc(_branch, RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT) // make backward right arc
 		if (_arc_right_b.collision_free(colslider)) {
 			add_element(_arc_right_b)
