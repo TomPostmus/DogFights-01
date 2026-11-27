@@ -31,10 +31,11 @@ function motion_planner_insert_rrt_path(_motion_planner, _path_generator) {
 
 /// @description Append copies of traversed branches to end of motion planner path to keep path cyclic
 /// @param {obj_ai_motion_planner} motion_planner The motion planner to insert path in
-/// @param {AIRRTBranch[]} path_generator Array of RRT elements that generates the path
+/// @param {integer} cyclic_path_i Index of the cyclic path in cyclic path generators list
 /// @context obj_demo_ai_rrt_path
-// TODO: refactor for array-based generator path
-function motion_planner_update_cyclic_path(_motion_planner, _path_generator) {
+function motion_planner_update_cyclic_path(_motion_planner, _cyclic_path_i) {
+	
+	var _path_generator = cyclic_path_generators[_cyclic_path_i]
 	
 	var _generator_length = array_length(_path_generator)
 	var _current_length = ds_list_size(_motion_planner.elements)
@@ -42,9 +43,13 @@ function motion_planner_update_cyclic_path(_motion_planner, _path_generator) {
 
 	if (_branches_to_add > 0) {
 		
+		cyclic_path_element_index[_cyclic_path_i] += _branches_to_add
+		cyclic_path_element_index[_cyclic_path_i] = cyclic_path_element_index[_cyclic_path_i] % _generator_length
+		var _element_i = cyclic_path_element_index[_cyclic_path_i] // the index in the path we are currently at
+		
 		for (var i = 0; i < _branches_to_add; i ++) {
-			var _index = _current_length + i mod _generator_length // index in generator path
-			_motion_planner.add_element(rrt_branch_copy(_path_generator[_index], _motion_planner.elements[|_index-1]))
+			var _index = (_element_i + _current_length + i) % _generator_length // index in generator path
+			_motion_planner.add_element(rrt_branch_copy(_path_generator[_index], _motion_planner.elements[|_current_length-1]))
 		}
 		
 		_motion_planner.compute_path_flow() // compute path as single branch
@@ -53,8 +58,8 @@ function motion_planner_update_cyclic_path(_motion_planner, _path_generator) {
 
 }
 
+// Linear path generators
 linear_path_generators = array_create(0) // array of arrays that represent paths, used as generators in above functions
-cyclic_path_generators = array_create(0)
 
 // Single-element paths
 var _straight_forward =  [new AIRRTBranchRoot(128, 64, 0)]
@@ -89,6 +94,7 @@ var _turn_right =  [new AIRRTBranchRoot(320, 128, 0)]
 _turn_right[1] = new AIRRTBranchTurn(_turn_right[0], -90)
 array_push(linear_path_generators, _turn_right)
 
+// Other linear paths
 var _slalom = [new AIRRTBranchRoot(320, 192, 0)]
 repeat(6) {
 array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
@@ -97,58 +103,12 @@ array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEA
 array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))}
 array_push(linear_path_generators, _slalom)
 
-_slalom = [new AIRRTBranchRoot(320, 256, 0)]
-repeat(6) {
-array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
-array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-array_push(_slalom, new AIRRTBranchArc(_slalom[array_length(_slalom)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))}
-array_push(linear_path_generators, _slalom)
+// Linear path respawn
+linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0) // respawn timer after completing linear path
+linear_path_respawn_frames = 120 // after how many frames to respawn character
 
-// Slalom
-//array_push(cyclic_path_generators, function (_body_x, _body_y, _body_th) {
-	
-//	var _path = ds_list_create()
-//	ds_list_add(_path, new AIRRTBranchRoot(_body_x, _body_y, _body_th))
-	
-//	ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-	
-//	repeat(8) {
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
-//	}
-
-//	return _path
-	
-//})
-
-// Straight, U-turn, Straight, U-turn
-//array_push(cyclic_path_generators, function(_body_x, _body_y, _body_th) {
-	
-//	var _path = ds_list_create()
-//	ds_list_add(_path, new AIRRTBranchRoot(_body_x, _body_y, _body_th))
-	
-//	repeat(2) {
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD)) // straight
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-	
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT)) // U-turn
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//		ds_list_add(_path, new AIRRTBranchArc(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
-//	}
-	
-//	return _path
-
-//})
+// Cyclic paths
+cyclic_path_generators = array_create(0)
 
 var _rectangle = [new AIRRTBranchRoot(320, 320, 0)]
 repeat(4) {
@@ -156,28 +116,26 @@ array_push(_rectangle, new AIRRTBranchStraight(_rectangle[array_length(_rectangl
 array_push(_rectangle, new AIRRTBranchTurn(_rectangle[array_length(_rectangle)-1], _rectangle[array_length(_rectangle)-1].th-90))}
 array_push(cyclic_path_generators, _rectangle)
 
-//// Rectangle
-//array_push(cyclic_path_generators, function(_body_x, _body_y, _body_th) {
-	
-//	var _path = ds_list_create()
-//	ds_list_add(_path, new AIRRTBranchRoot(_body_x, _body_y, _body_th))
-	
-//	repeat(4) {
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-//		ds_list_add(_path, new AIRRTBranchStraight(_path[|ds_list_size(_path)-1], RRT_GEAR_FORWARD))
-//		ds_list_add(_path, new AIRRTBranchTurn(_path[|ds_list_size(_path)-1], _path[|ds_list_size(_path)-1].th-90))	
-//	}
-	
-	
-//	return _path
-//})
+var _slalom_circle = [new AIRRTBranchRoot(320, 256, 0)]
+repeat(8) {
+array_push(_slalom_circle, new AIRRTBranchArc(_slalom_circle[array_length(_slalom_circle)-1], RRT_GEAR_FORWARD, RRT_STEERING_LEFT))
+array_push(_slalom_circle, new AIRRTBranchArc(_slalom_circle[array_length(_slalom_circle)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom_circle, new AIRRTBranchArc(_slalom_circle[array_length(_slalom_circle)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))
+array_push(_slalom_circle, new AIRRTBranchArc(_slalom_circle[array_length(_slalom_circle)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT))}
+array_push(cyclic_path_generators, _slalom_circle)
 
+var _uturn_straight_uturn_straight =  [new AIRRTBranchRoot(640, 256, 0)]
+array_push(_uturn_straight_uturn_straight, new AIRRTBranchStraight(_uturn_straight_uturn_straight[array_length(_uturn_straight_uturn_straight)-1], RRT_GEAR_FORWARD, 80))
+array_push(_uturn_straight_uturn_straight, new AIRRTBranchArc(_uturn_straight_uturn_straight[array_length(_uturn_straight_uturn_straight)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT, 180))
+array_push(_uturn_straight_uturn_straight, new AIRRTBranchStraight(_uturn_straight_uturn_straight[array_length(_uturn_straight_uturn_straight)-1], RRT_GEAR_FORWARD, 80))
+array_push(_uturn_straight_uturn_straight, new AIRRTBranchArc(_uturn_straight_uturn_straight[array_length(_uturn_straight_uturn_straight)-1], RRT_GEAR_FORWARD, RRT_STEERING_RIGHT, 180))
+array_push(cyclic_path_generators, _uturn_straight_uturn_straight)
+
+// Cyclic path element index
+cyclic_path_element_index = array_create(array_length(cyclic_path_generators)) // keep track at which segment we are in cyclic path
+
+// Number of paths
 number_of_paths = array_length(linear_path_generators) + array_length(cyclic_path_generators)
-cyclic_paths = array_create(0)
-
-// Linear path respawn
-linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0) // respawn timer after completing linear path
-linear_path_respawn_frames = 120 // after how many frames to respawn character
 
 /// @function start()
 /// @description Starts demo

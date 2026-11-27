@@ -90,7 +90,7 @@ if (!root || sm_state == "done") {
 			
 		} else if (root.type == RRT_TYPE.TURN) {
 		
-			var _angular_completion_tolerance = 1
+			var _angular_completion_tolerance = 5
 			if (_angular_completion > _angular_length - _angular_completion_tolerance)
 				rrt_branch_completed = true
 			

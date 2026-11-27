@@ -16,8 +16,8 @@ if (demo_players != undefined) {
 			var _body_th = _player.character.body.get_rotation()
 		
 			// Draw offsets
-			draw_text(_body_x, _body_y + 20, $"Center offset: {_player.motion_planner.control_center_offset}")
-			draw_text(_body_x, _body_y + 40, $"Steering offset: {_player.motion_planner.control_steering_offset}")
+			//draw_text(_body_x, _body_y + 20, $"Center offset: {_player.motion_planner.control_center_offset}")
+			//draw_text(_body_x, _body_y + 40, $"Steering offset: {_player.motion_planner.control_steering_offset}")
 		
 		}
 		
