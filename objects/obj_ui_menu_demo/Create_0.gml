@@ -14,6 +14,7 @@ demo_buttons = ds_list_create()
 demo_object_indices = [ // demo list
 	obj_demo_engine_layer_ai_astar_path, 
 	obj_demo_ai_rrt_path, 
+	obj_demo_ai_rrt_grid_path_field, 
 	obj_demo_game_josephs_farm_teambattle,
 	obj_demo_game_teambattle_test_room,
 	obj_demo_engine_layer_start_spawn_characters
@@ -21,6 +22,7 @@ demo_object_indices = [ // demo list
 demo_names = [ // corresponding names
 	"AI player A* path example",
 	"AI player RRT path example",
+	"RRT path A* path field",
 	"Joseph's Farm Teambattle",
 	"Test Room Teambattle",
 	"Team start spawn"

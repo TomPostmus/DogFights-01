@@ -1,10 +1,5 @@
 /// @description This demo parent object contains functionality for starting and stopping the engine without needing a lobby and game (useful for purely engine layer level demos)
-
-/// @description On event that engine has started up (similar to Room Start)
-/// @context obj_demo_engine_layer
-notify_on_engine_startup = function() {
-	// Override in children
-}
+event_inherited()
 
 /// @description On event that engine stops; destroy self
 /// @context obj_demo_engine_layer

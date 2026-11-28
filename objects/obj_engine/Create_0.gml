@@ -3,6 +3,7 @@ viewport_controller = noone
 sound_controller = noone
 particles_controller = noone
 hud = noone
+ai_controller = noone
 
 state = "uninitialized"
 

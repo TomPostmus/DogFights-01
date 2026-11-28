@@ -141,7 +141,7 @@ number_of_paths = array_length(linear_path_generators) + array_length(cyclic_pat
 
 /// @function start()
 /// @description Starts demo
-/// @context obj_demo_ai_astar_path
+/// @context obj_demo_ai_rrt_path
 function start() {
 	demo_players = array_create(number_of_paths)
 	for (var i = 0; i < number_of_paths; i ++)
@@ -151,24 +151,10 @@ function start() {
 }
 
 /// @description Spawn player on startup
-/// @context obj_demo_ai_astar_path
+/// @context obj_demo_ai_rrt_path
 notify_on_engine_room_start = function() {
 	
 	linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0)
-	
-	//cyclic_paths = array_create(number_of_paths, undefined) // list of cyclic (reference) paths generated
-	
-	// Spawn demo players on spawn markers
-	//for (var i = 0; i < number_of_paths; i ++) {
-		
-	//	var _marker = instance_find(obj_marker_spawn_player, i)
-		
-	//	if (instance_exists(_marker)) {
-	//		var _character = obj_spawns_controller.spawn_character(_marker.x, _marker.y, _marker.image_angle)
-	//		demo_players[i].character = _character // assign to player
-	//	}
-		
-	//}
 	
 	obj_viewport_controller.set_viewport_overview_mode(0) // set overview mode of viewport
 	

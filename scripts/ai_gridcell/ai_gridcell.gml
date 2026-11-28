@@ -11,6 +11,8 @@ function AIGridCell4Neighbours(_parent, _i, _j) : AITreeElement(_parent) constru
 	th = undefined // orientation of cell
 	x = i * AGRID_CELL_SIZE
 	y = j * AGRID_CELL_SIZE	
+	cx = x + AGRID_CELL_SIZE / 2 // center location of cell
+	cy = y + AGRID_CELL_SIZE / 2
 	
 	p_cost = undefined // path cost of cell if it is part of A* path
 	
@@ -29,6 +31,8 @@ function AIGridCell8Neighbours(_parent, _i, _j) : AITreeElement(_parent) constru
 	th = undefined // orientation of cell
 	x = i * AGRID_CELL_SIZE
 	y = j * AGRID_CELL_SIZE	
+	cx = x + AGRID_CELL_SIZE / 2 // center location of cell
+	cy = y + AGRID_CELL_SIZE / 2
 	
 	p_cost = undefined // path cost of cell if it is part of A* path
 	

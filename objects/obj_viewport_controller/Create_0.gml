@@ -64,4 +64,6 @@ function set_viewport_overview_mode(_viewport_id) {
 	// Set view size and position
 	camera_set_view_size(gm_camera, _view_w, _view_h) // scale and position camera to capture room
 	camera_set_view_pos(gm_camera, (room_width - _view_w) / 2, (room_height - _view_h) / 2)
+	// TODO: set view at room start? Now it only does it when this function gets called, however in the meantime rooms could change
+	
 }

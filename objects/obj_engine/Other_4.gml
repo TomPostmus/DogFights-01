@@ -15,8 +15,9 @@ if (state == "startup") {
 
 if (state == "running") {
 
-	spawns_controller = create_controllers(obj_spawns_controller)
 	hud = create_hud(0, 0, obj_hud)
+	spawns_controller = create_controllers(obj_spawns_controller)
+	ai_controller = create_controllers(obj_ai_controller)
 	
 	// Notify observers of room start
 	with (obj_player)

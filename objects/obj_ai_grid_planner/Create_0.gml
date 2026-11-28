@@ -382,6 +382,33 @@ agrid_cell = function(_lyer, _parent, _i, _j) constructor {
 	}
 }
 
+/// @description From an x, y position, compute the cell that is furthest up the path, and still visible
+/// @param {real} x The x position to check from
+/// @param {real} y The y position to check from
+/// @returns {AIGridCell} The furthest visible cell. Returns undefined if no cell visible from point
+/// @context obj_ai_grid_planner
+compute_furthest_visible_cell = function(_x, _y) {
+
+	var _furthest_visible_cell = undefined
+	for (var i = 0; i < ds_list_size(path); i ++) {
+		var _cell = path[|i]
+		
+		var _line_collision = true
+		for (var j = 0; j < array_length(obj_ai_topology.obstr_objects); j ++) { // check line collision with current node
+			if (instance_exists(collision_line(_x, _y, _cell.cx, _cell.cy, obj_ai_topology.obstr_objects[j], false, false))) {
+				_line_collision = false
+				break
+			}
+		}
+		
+		if (_line_collision)
+			_furthest_visible_cell = _cell
+	}
+	
+	return _furthest_visible_cell
+
+}
+
 // Cost field for RRT layer
 cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 	
@@ -389,40 +416,13 @@ cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 		return 0
 	if (ds_list_size(path) == 0) // if no path, return zero cost
 		return 0
-	
-	var _max_distance = 0
-	var _furthest_visible_cell = undefined
-	for (var i = 0; i < ds_list_size(path); i ++) {
-		var _cell = path[|i]
 		
-		var _line_collision = true
-		for (var j = 0; j < array_length(obj_ai_topology.obstr_objects); j ++) { // check line collision with current node
-			if (instance_exists(collision_line(_x, _y, _cell.x, _cell.y, obj_ai_topology.obstr_objects[j], false, false))) {
-				_line_collision = false
-				break
-			}
-		}
-		
-		if (!_line_collision) // TODO: instead of breaking upon first line collision, check every cell (later cells in A* may become unobstructed again)
-			break
-		
-		var _dist = point_distance(_x, _y, _cell.x, _cell.y)
-		if (_dist > _max_distance) {
-			_max_distance = _dist
-			_furthest_visible_cell = _cell
-		}
-	}
+	var _cell = compute_furthest_visible_cell(_x, _y) ?? root // if no cell is visible from x,y; return root's p_cost
 	
-	if (_furthest_visible_cell) {
-		var _dir = point_direction(_x, _y, _furthest_visible_cell.x, _furthest_visible_cell.y)
-		var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
-		return _furthest_visible_cell.p_cost + _max_distance + _orientation_cost
-	}
-	
-	var _dir = point_direction(_x, _y, root.x, root.y)
+	var _dir = point_direction(_x, _y, _cell.cx, _cell.cy)
+	var _dist = point_distance(_x, _y, _cell.cx, _cell.cy)
 	var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
-	var _dist = point_distance(_x, _y, root.x, root.y)
-	return root.p_cost + _dist + _orientation_cost // if no cell is visible from x,y; return root's p_cost
+	return _cell.p_cost + _dist + _orientation_cost
 	
 	//var _least_distance = infinity
 	//var _nearest_cell

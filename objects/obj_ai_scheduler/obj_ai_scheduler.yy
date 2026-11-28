@@ -10,8 +10,8 @@
   "name":"obj_ai_scheduler",
   "overriddenProperties":[],
   "parent":{
-    "name":"central_managers",
-    "path":"folders/Code/src/player/player_ai/central_managers.yy",
+    "name":"controllers",
+    "path":"folders/Code/src/player/player_ai/controllers.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -46,21 +46,6 @@ if (sm_state == "explore" || sm_state == "optimize" || sm_state == "freeze") {
 			_line_length = degtorad(root.arc_length) * root.arc_radius
 			
 		}
-		
-		// Control
-		if (!rrt_branch_completed) {
-		
-			// Base input		
-			move_input = root.gear
-			turn_input = root.steering
-		
-			// Basic P control
-			if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
-				var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
-				turn_input = clamp(round(_error), -1, 1)
-			}
-		
-		}
 	
 		// Check abortion conditions
 		var _abort = false // abort flag for aborting RRT, e.g. in case player has drifted too far from the tree
@@ -89,44 +74,61 @@ if (sm_state == "explore" || sm_state == "optimize" || sm_state == "freeze") {
 		// Check if abort flag was raised
 		if (_abort) {
 			delete_element(root) // destroy RRT
-		}
+		} else {		
 		
-		// Check completion threshold for positive completion
-		if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
+			// Control
+			if (!rrt_branch_completed) {
+		
+				// Base input		
+				move_input = root.gear
+				turn_input = root.steering
+		
+				// Basic P control
+				if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
+					var _error = -(control_steering_offset * 1.0 + root.gear * control_center_offset * 1.0) * 0.1
+					turn_input = clamp(round(_error), -1, 1)
+				}
+		
+			}
+		
+			// Check completion threshold for positive completion
+			if (root.type == RRT_TYPE.STRAIGHT || root.type == RRT_TYPE.ARC) {
 			
-			var _line_completion_tolerance = 5
-			if (_line_completion > _line_length - _line_completion_tolerance)
+				var _line_completion_tolerance = 5
+				if (_line_completion > _line_length - _line_completion_tolerance)
+					rrt_branch_completed = true
+			
+			} else if (root.type == RRT_TYPE.TURN) {
+		
+				var _angular_completion_tolerance = 5
+				if (_angular_completion > _angular_length - _angular_completion_tolerance)
+					rrt_branch_completed = true
+			
+		
+			} else if (root.type == RRT_TYPE.ROOT) {
 				rrt_branch_completed = true
-			
-		} else if (root.type == RRT_TYPE.TURN) {
+			}
 		
-			var _angular_completion_tolerance = 5
-			if (_angular_completion > _angular_length - _angular_completion_tolerance)
-				rrt_branch_completed = true
-			
+			// Upon completion, try going to next branch
+			if (rrt_branch_completed) {
 		
-		} else if (root.type == RRT_TYPE.ROOT) {
-			rrt_branch_completed = true
-		}
-		
-		// Upon completion, try going to next branch
-		if (rrt_branch_completed) {
-		
-			// Update state machine
-			event_perform(ev_alarm, 1) // perform state machine update event
+				// Update state machine
+				event_perform(ev_alarm, 1) // perform state machine update event
 			
-			// Choose next branch from the path as current branch
-			if (ds_list_size(path) > 1) { // if more elements in path than element we just completed
+				// Choose next branch from the path as current branch
+				if (ds_list_size(path) > 1) { // if more elements in path than element we just completed
 			
-				var _next_branch = path[|1] // next branch in path
-				reroot_at_cut(_next_branch) // reroot at next branch
+					var _next_branch = path[|1] // next branch in path
+					reroot_at_cut(_next_branch) // reroot at next branch
 				
-				// Lower completion flag, reset timer
-				rrt_branch_completed = false 
-				control_walk_timer = control_walk_maxtime
+					// Lower completion flag, reset timer
+					rrt_branch_completed = false 
+					control_walk_timer = control_walk_maxtime
 			
-			}		
+				}		
 	
+			}
+		
 		}
 
 	}

@@ -6,8 +6,6 @@
   "inheritCreationOrder":true,
   "inheritLayers":false,
   "instanceCreationOrder":[
-    {"name":"inst_2E886726","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
-    {"name":"inst_7D730557","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_4EB4C368","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_1056F208","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_3D331F1A","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
@@ -57,18 +55,11 @@
     {"name":"inst_292CB6CE","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_4AC4FB8","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_518C78FB","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
-    {"name":"inst_543E3023","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
-    {"name":"inst_EEF6FE3","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
     {"name":"inst_1799DBDD","path":"rooms/rm_ai_demo_landmark_and_engage/rm_ai_demo_landmark_and_engage.yy",},
   ],
   "isDnd":false,
   "layers":[
-    {"$GMRInstanceLayer":"","%Name":"Controllers","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":true,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
-        {"$GMRInstance":"v4","%Name":"inst_2E886726","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2E886726","objectId":{"name":"obj_ai_scheduler","path":"objects/obj_ai_scheduler/obj_ai_scheduler.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
-        {"$GMRInstance":"v4","%Name":"inst_7D730557","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_7D730557","objectId":{"name":"obj_ai_topology","path":"objects/obj_ai_topology/obj_ai_topology.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":32.0,"y":0.0,},
-        {"$GMRInstance":"v4","%Name":"inst_543E3023","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":true,"inheritedItemId":{"name":"inst_543E3023","path":"rooms/rm_ingame_parent/rm_ingame_parent.yy",},"inheritItemSettings":false,"isDnd":false,"name":"inst_543E3023","objectId":{"name":"obj_ai_topology","path":"objects/obj_ai_topology/obj_ai_topology.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
-        {"$GMRInstance":"v4","%Name":"inst_EEF6FE3","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":true,"inheritedItemId":{"name":"inst_EEF6FE3","path":"rooms/rm_ingame_parent/rm_ingame_parent.yy",},"inheritItemSettings":false,"isDnd":false,"name":"inst_EEF6FE3","objectId":{"name":"obj_ai_scheduler","path":"objects/obj_ai_scheduler/obj_ai_scheduler.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":32.0,"y":0.0,},
-      ],"layers":[],"name":"Controllers","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
+    {"$GMRInstanceLayer":"","%Name":"Controllers","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":true,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"Controllers","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"HUD","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":true,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[],"layers":[],"name":"HUD","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Markers","depth":200,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":true,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_1056F208","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1056F208","objectId":{"name":"obj_marker_team_spawn","path":"objects/obj_marker_team_spawn/obj_marker_team_spawn.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":224.0,"y":144.0,},
