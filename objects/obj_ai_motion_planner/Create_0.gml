@@ -345,10 +345,10 @@ function rrt_arc_element(_parent, _x, _y, _th, _l, _steering, _gear) : rrt_branc
 draw = function() {
 
 	// Draw RRT* tree
+	draw_set_colour(c_blue)
 	for (var i = 0; i < ds_list_size(elements); i ++) {
 		var _branch = elements[|i]
 		
-		draw_set_colour(c_blue)
 		_branch.draw()
 		
 		//if (_branch.open) { // draw open endpoint in red
@@ -357,6 +357,7 @@ draw = function() {
 		//}
 	}
 	
+	// Draw path
 	for (var i = 0; i < ds_list_size(path); i ++) {
 		var _branch = path[|i]
 		

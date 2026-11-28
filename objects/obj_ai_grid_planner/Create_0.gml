@@ -382,14 +382,16 @@ agrid_cell = function(_lyer, _parent, _i, _j) constructor {
 	}
 }
 
-/// @description From an x, y position, compute the cell that is furthest up the path, and still visible
+/// @description From an x, y position, compute the cell that is furthest up the path, and still visible. And nearest cell in path.
 /// @param {real} x The x position to check from
 /// @param {real} y The y position to check from
-/// @returns {AIGridCell} The furthest visible cell. Returns undefined if no cell visible from point
+/// @returns {[AIGridCell]} Array containing the furthest visible and nearest cell. Returns [undefined, undefined] if no cell visible from point
 /// @context obj_ai_grid_planner
-compute_furthest_visible_cell = function(_x, _y) {
+compute_furthest_and_nearest_visible_cell = function(_x, _y) {
 
 	var _furthest_visible_cell = undefined
+	var _least_distance = infinity
+	var _nearest_cell = undefined
 	for (var i = 0; i < ds_list_size(path); i ++) {
 		var _cell = path[|i]
 		
@@ -401,47 +403,54 @@ compute_furthest_visible_cell = function(_x, _y) {
 			}
 		}
 		
-		if (_line_collision)
+		if (_line_collision) {
 			_furthest_visible_cell = _cell
+			
+			var _dist = point_distance(_x, _y, _cell.cx, _cell.cy)
+			if (_dist < _least_distance) {
+				_least_distance = _dist
+				_nearest_cell = _cell
+			}
+		}
 	}
 	
-	return _furthest_visible_cell
+	return [_furthest_visible_cell, _nearest_cell]
 
 }
 
-// Cost field for RRT layer
+/// @description Cost field for RRT layer. Compute H cost based on 3D position (x, y, th) for RRT element, based on grid path
+/// @param {real} x The x coordinate of the RRT element
+/// @param {real} y The y coordinate of the RRT element
+/// @param {real} th The th coordinate of the RRT element
+/// @returns {real} The computed H cost
+/// @context obj_ai_grid_planner
 cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 	
 	if (!root) // if no grid tree, return zero cost
 		return 0
 	if (ds_list_size(path) == 0) // if no path, return zero cost
 		return 0
-		
-	var _cell = compute_furthest_visible_cell(_x, _y) ?? root // if no cell is visible from x,y; return root's p_cost
 	
-	var _dir = point_direction(_x, _y, _cell.cx, _cell.cy)
-	var _dist = point_distance(_x, _y, _cell.cx, _cell.cy)
+	var _cost = 0
+	
+	// Get furthest visible cell and nearest cell
+	var _result = compute_furthest_and_nearest_visible_cell(_x, _y)
+	var _furthest_visible_cell = _result[0] ?? root // if no cell is visible from x,y; use root
+	var _nearest_cell = _result[1] ?? root
+	
+	// Distance field to furthest visible cell
+	var _dir = point_direction(_x, _y, _furthest_visible_cell.cx, _furthest_visible_cell.cy)
+	var _dist = point_distance(_x, _y, _furthest_visible_cell.cx, _furthest_visible_cell.cy)
 	var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
-	return _cell.p_cost + _dist + _orientation_cost
+	_cost += _furthest_visible_cell.p_cost + _dist + _orientation_cost
 	
-	//var _least_distance = infinity
-	//var _nearest_cell
-	//for (var i = 0; i < ds_list_size(path); i ++) {
-	//	var _cell = path[|i]
-					
-	//	var _cell_x = (_cell.i + 0.5) * AGRID_CELL_SIZE // x, y coordinates of center of cell
-	//	var _cell_y = (_cell.j + 0.5) * AGRID_CELL_SIZE
-					
-	//	var _dist = point_distance(_x, _y, _cell_x, _cell_y)
-	//	if (_dist < _least_distance) {
-	//		_least_distance = _dist
-	//		_nearest_cell = _cell
-	//	}
-	//}
-				
-	//// compute cost as distance to nearest path cell plus path cost of that cell, plus angle difference with orientation
-	//var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
-	//return 1 *_least_distance + 1.0 * _nearest_cell.p_cost + _orientation_cost
+	// Distance-weighed orienation field to nearest cell
+	var _radius = 60 // radius within which the orientation cost is felt
+	_dist = point_distance(_x, _y, _nearest_cell.cx, _nearest_cell.cy)
+	_orientation_cost = 30 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
+	_cost += _orientation_cost * max(0, _radius - _dist) / _radius + min(_dist, _radius)
+	
+	return _cost
 			
 }
 		
@@ -449,44 +458,20 @@ cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 // Draw A* Grid layer
 draw = function(_path_ghost=false) {
 	
-	var _list = _path_ghost ? path : elements // if path ghost is set, draw only path, otherwise full grid
-	
-	for (var i = 0; i < ds_list_size(_list); i ++) {
-		var _cell = _list[|i]
-	
-		var _cell_x = _cell.i * AGRID_CELL_SIZE
-		var _cell_y = _cell.j * AGRID_CELL_SIZE
-		var _cell_cx = _cell_x + AGRID_CELL_SIZE / 2
-		var _cell_cy = _cell_y + AGRID_CELL_SIZE / 2
-	
-		draw_set_colour(
-			_cell == root ? c_yellow :
-			((_path_ghost || ds_list_find_index(path, _cell) != -1) ? c_lime 
-			: c_blue)) //(_cell.open ? c_red : c_blue) TODO: visualize open cells if using open functionality
-	
-		draw_set_alpha(0.2)
-		draw_rectangle(_cell_x, _cell_y, _cell_x + AGRID_CELL_SIZE, _cell_y + AGRID_CELL_SIZE, false)
-		draw_set_alpha(1)
-		
-		if (_cell.p_cost != undefined) {
-			draw_set_halign(fa_center)
-			draw_text(_cell_cx, _cell_cy, round(_cell.p_cost))
-			draw_set_halign(fa_left)
+	// Draw grid tree
+	draw_set_colour(c_blue)
+	if (!_path_ghost)
+		for (var i = 0; i < ds_list_size(elements); i ++) {
+			//if (ds_list_find_index(path, elements[|i]) == -1) // do not double draw grid cell that are part of path
+				elements[|i].draw()
 		}
-		
-		for (var j = 0; j < ds_list_size(_cell.children); j ++) { // loop through children
-			var _child = _cell.children[|j]
-			
-			var _thickness = 0.5 + 0.5 * ceil(_child.progeny / 6.25) // visualising thickness of edge based on childcount of node
-			draw_line_width(_cell_cx, _cell_cy, (_child.i + 0.5) * AGRID_CELL_SIZE, (_child.j + 0.5) * AGRID_CELL_SIZE, _thickness) // draw line from cell to child
-		}
-		
-		//var _r = 5
-		//if (_cell.th != undefined)
-		//	draw_arrow(_cell_x + AGRID_CELL_SIZE/2, _cell_y + AGRID_CELL_SIZE/2,
-		//		_cell_x + AGRID_CELL_SIZE/2 + lengthdir_x(_r, _cell.th), 
-		//		_cell_y + AGRID_CELL_SIZE/2 + lengthdir_y(_r, _cell.th), 2)
 	
+	// Draw path
+	for (var i = 0; i < ds_list_size(path); i ++) {
+		var _cell = path[|i]
+		
+		draw_set_colour(_cell == root ? c_yellow : c_lime)
+		_cell.draw()
 	}
 
 }
