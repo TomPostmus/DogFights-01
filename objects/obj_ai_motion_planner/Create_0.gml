@@ -49,6 +49,8 @@ explore_branch = function(_branch) {
 		var _straight_f = new AIRRTBranchStraight(_branch, RRT_GEAR_FORWARD) // make forward straight element
 		if (_straight_f.collision_free(colslider)) { // check has no collision
 			add_element(_straight_f)
+			compute_h_cost(_straight_f)
+			_straight_f.compute_s_cost()
 			_nr_added ++
 		}
 	}
@@ -57,6 +59,8 @@ explore_branch = function(_branch) {
 		var _straight_b = new AIRRTBranchStraight(_branch, RRT_GEAR_BACKWARD)
 		if (_straight_b.collision_free(colslider)) {
 			add_element(_straight_b)
+			compute_h_cost(_straight_b)
+			_straight_b.compute_s_cost()
 			_nr_added ++
 		} 
 	}
@@ -65,6 +69,8 @@ explore_branch = function(_branch) {
 		var _arc_left_f = new AIRRTBranchArc(_branch, RRT_GEAR_FORWARD, RRT_STEERING_LEFT) // make forward left arc
 		if (_arc_left_f.collision_free(colslider)) {
 			add_element(_arc_left_f)
+			compute_h_cost(_arc_left_f)
+			_arc_left_f.compute_s_cost()
 			_nr_added ++
 		}
 	}
@@ -73,6 +79,8 @@ explore_branch = function(_branch) {
 		var _arc_left_b = new AIRRTBranchArc(_branch, RRT_GEAR_BACKWARD, RRT_STEERING_LEFT) // make backward left arc
 		if (_arc_left_b.collision_free(colslider)) {
 			add_element(_arc_left_b)
+			compute_h_cost(_arc_left_b)
+			_arc_left_b.compute_s_cost()
 			_nr_added ++
 		}
 	}
@@ -81,6 +89,8 @@ explore_branch = function(_branch) {
 		var _arc_right_f = new AIRRTBranchArc(_branch, RRT_GEAR_FORWARD, RRT_STEERING_RIGHT) // make forward right arc
 		if (_arc_right_f.collision_free(colslider)) {
 			add_element(_arc_right_f)
+			compute_h_cost(_arc_right_f)
+			_arc_right_f.compute_s_cost()
 			_nr_added ++
 		}
 	}
@@ -89,6 +99,8 @@ explore_branch = function(_branch) {
 		var _arc_right_b = new AIRRTBranchArc(_branch, RRT_GEAR_BACKWARD, RRT_STEERING_RIGHT) // make backward right arc
 		if (_arc_right_b.collision_free(colslider)) {
 			add_element(_arc_right_b)
+			compute_h_cost(_arc_right_b)
+			_arc_right_b.compute_s_cost()
 			_nr_added ++
 		}
 	}
@@ -121,6 +133,33 @@ compute_h_cost = function(_branch) {
 	if (cost_field) 
 		_branch.h_cost = cost_field(_branch.x, _branch.y, _branch.th)
 	
+}
+
+add_element_super = add_element
+/// @description Extend add_element function to also update vitality score upstream upon branch growth
+/// @param {AIRRTBranch} branch The branch to add to the RRT
+/// @context obj_ai_motion_planner
+add_element = function(_branch) {
+	add_element_super(_branch)
+	
+	if (_branch.parent)
+		update_vitality_upstream(_branch.parent, 1)
+}
+
+/// @description Backtrack from element upstream until root, increment vitality values with added progreny number
+/// @param {AITreeElement} element The element to start from
+/// @param {int} added_progeny The progeny count to add to vitality field of every branch on the way
+/// @context obj_ai_motion_planner
+update_vitality_upstream = function(_element, _added_progeny) {
+	var _next_elem = _element
+	while (_next_elem != undefined) { // backtrack through parents until found root
+		
+		if (_added_progeny > 0)
+			_next_elem.vitality += _added_progeny // update vitaly in case of growth
+		
+		_next_elem = _next_elem.parent // go to parent
+		
+	}
 }
 
 function rrt_branch(_parent, _x, _y, _th) constructor { // parent constructor for branch object
@@ -345,10 +384,14 @@ function rrt_arc_element(_parent, _x, _y, _th, _l, _steering, _gear) : rrt_branc
 draw = function() {
 
 	// Draw RRT* tree
-	draw_set_colour(c_blue)
-	for (var i = 0; i < ds_list_size(elements); i ++) {
+	//draw_set_colour(c_blue)
+	for (var i = ds_list_size(elements)-1; i >= 0; i --) {
 		var _branch = elements[|i]
 		
+		var _sat = clamp(64 * log2(_branch.vitality + 1), 0, 255)
+		var _colour = make_colour_hsv(160, _sat, 150)
+		draw_set_colour(_colour)
+			
 		_branch.draw()
 		
 		//if (_branch.open) { // draw open endpoint in red
@@ -370,7 +413,7 @@ draw = function() {
 	//draw_set_font(ft_small)
 	//for (var i = 0; i < ds_list_size(elements); i += 20) {
 	//	var _branch = elements[|i]
-	//	draw_text(_branch.x, _branch.y, _branch.g_cost)
+	//	draw_text(_branch.x, _branch.y, _branch.s_cost)
 	//}
 	
 }
