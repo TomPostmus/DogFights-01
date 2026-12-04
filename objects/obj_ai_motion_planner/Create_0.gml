@@ -388,7 +388,7 @@ draw = function() {
 	for (var i = ds_list_size(elements)-1; i >= 0; i --) {
 		var _branch = elements[|i]
 		
-		var _sat = clamp(64 * log2(_branch.vitality + 1), 0, 255)
+		var _sat = clamp(16 * log2(_branch.vitality + 1), 0, 127) + 128
 		var _colour = make_colour_hsv(160, _sat, 150)
 		draw_set_colour(_colour)
 			
