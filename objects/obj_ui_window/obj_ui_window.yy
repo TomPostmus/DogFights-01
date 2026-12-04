@@ -10,8 +10,8 @@
   "name":"obj_ui_window",
   "overriddenProperties":[],
   "parent":{
-    "name":"ui",
-    "path":"folders/Code/src/ui.yy",
+    "name":"ui_window",
+    "path":"folders/Code/lib/ui/ui_window.yy",
   },
   "parentObjectId":null,
   "persistent":true,

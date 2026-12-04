@@ -9,8 +9,8 @@
   "name":"obj_ui_button",
   "overriddenProperties":[],
   "parent":{
-    "name":"elements",
-    "path":"folders/Code/src/ui/elements.yy",
+    "name":"ui_elements",
+    "path":"folders/Code/lib/ui/ui_elements.yy",
   },
   "parentObjectId":null,
   "persistent":true,

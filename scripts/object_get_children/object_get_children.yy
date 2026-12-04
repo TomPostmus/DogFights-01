@@ -6,7 +6,7 @@
   "name":"object_get_children",
   "parent":{
     "name":"misc",
-    "path":"folders/Code/src/utils/misc.yy",
+    "path":"folders/Code/lib/utils/misc.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

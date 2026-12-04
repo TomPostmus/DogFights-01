@@ -1,7 +1,7 @@
 if (active && subfocus) {
 	//Mouse interaction
 	hover = false
-	var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+	var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 	if (point_in_rectangle(mouse[0], mouse[1], left, top, left + width, top + height)) {
 		hover = true
 		

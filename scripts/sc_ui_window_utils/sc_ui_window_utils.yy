@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"ui_draw",
+  "%Name":"sc_ui_window_utils",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"ui_draw",
+  "name":"sc_ui_window_utils",
   "parent":{
-    "name":"ui",
-    "path":"folders/Code/src/ui.yy",
+    "name":"ui_window",
+    "path":"folders/Code/lib/ui/ui_window.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

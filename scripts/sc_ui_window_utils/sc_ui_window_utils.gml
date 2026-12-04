@@ -1,6 +1,6 @@
 /// @param display_x_pos
 /// @param display_y_pos
-function window_to_gui_coordinates() {
+function sc_ui_window_utils() {
 
 	var x_pos = argument[0];
 	var y_pos = argument[1];

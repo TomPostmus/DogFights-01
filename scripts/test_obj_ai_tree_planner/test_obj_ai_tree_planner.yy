@@ -6,7 +6,7 @@
   "name":"test_obj_ai_tree_planner",
   "parent":{
     "name":"planning_layers",
-    "path":"folders/Code/test/player_ai/planning_layers.yy",
+    "path":"folders/Code/debug/automated_tests/src_tests/player_ai/planning_layers.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -18,7 +18,7 @@
   "name":"r_gmtl_demo",
   "parent":{
     "name":"Demo",
-    "path":"folders/Code/third_party_libraries/GMTL/Demo.yy",
+    "path":"folders/Code/lib/third_party_libraries/GMTL/Demo.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

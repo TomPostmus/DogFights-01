@@ -6,7 +6,7 @@
   "name":"sc_lobby_configuration",
   "parent":{
     "name":"lobby",
-    "path":"folders/Code/src/lobby.yy",
+    "path":"folders/Code/src/2_MenuLayer/lobby.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

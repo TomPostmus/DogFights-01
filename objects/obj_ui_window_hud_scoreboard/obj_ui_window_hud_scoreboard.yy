@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"hud",
-    "path":"folders/Code/src/ui/hud.yy",
+    "path":"folders/Code/src/3_EngineLayer/hud.yy",
   },
   "parentObjectId":{
     "name":"obj_ui_window",

@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"game",
-    "path":"folders/Code/src/lobby/game.yy",
+    "path":"folders/Code/src/2_MenuLayer/lobby/game.yy",
   },
   "parentObjectId":{
     "name":"obj_game",

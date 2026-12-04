@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"lobby",
-    "path":"folders/Code/src/lobby.yy",
+    "path":"folders/Code/src/2_MenuLayer/lobby.yy",
   },
   "parentObjectId":null,
   "persistent":true,

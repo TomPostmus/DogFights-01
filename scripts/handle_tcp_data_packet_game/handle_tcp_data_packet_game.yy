@@ -6,7 +6,7 @@
   "name":"handle_tcp_data_packet_game",
   "parent":{
     "name":"networking",
-    "path":"folders/Code/src/networking.yy",
+    "path":"folders/Legacy/networking.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

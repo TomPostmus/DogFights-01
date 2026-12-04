@@ -6,7 +6,7 @@
   "name":"test_obj_ai_vision",
   "parent":{
     "name":"player_ai",
-    "path":"folders/Code/test/player_ai.yy",
+    "path":"folders/Code/debug/automated_tests/src_tests/player_ai.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

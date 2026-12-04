@@ -6,7 +6,7 @@
   "name":"create_groundlow",
   "parent":{
     "name":"layer_create_functions",
-    "path":"folders/Code/src/utils/layer_create_functions.yy",
+    "path":"folders/Code/lib/utils/layer_create_functions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -6,7 +6,7 @@
   "name":"test_memory_contained",
   "parent":{
     "name":"test_utils",
-    "path":"folders/Code/test/test_utils.yy",
+    "path":"folders/Code/debug/automated_tests/test_utils.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -5,7 +5,7 @@ if (header && exit_button.clicked) {
 
 //Drag window
 if (active && header && dragable) {
-	var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+	var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 	if (point_in_rectangle(mouse[0], mouse[1], x, y, x + width - header_height, y + header_height)) {
 		if (mouse_check_button_pressed(mb_left)) {
 			drag_anchor_x = mouse[0] - x
@@ -27,7 +27,7 @@ if (active && header && dragable) {
 //Click outside
 click_outside = false
 if (active) {
-	var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+	var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 	if (!point_in_rectangle(mouse[0], mouse[1], x, y, x + width, y + height)) {
 		if (mouse_check_button_pressed(mb_left)) {
 			click_outside = true

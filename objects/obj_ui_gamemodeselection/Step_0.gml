@@ -7,7 +7,7 @@ click = false
 clicked = false
 hover_index = -1
 var description_height = gamemodes[|0].height
-var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 if (point_in_rectangle(mouse[0], mouse[1], left, top, left + width - 30, top + height)) {
 	hover_index = floor((mouse[1] - top - ceil(scroll_value*(height - ds_list_size(gamemodes)*description_height)))/description_height)
 	hover_index = clamp(hover_index, 0, ds_list_size(gamemodes)-1)

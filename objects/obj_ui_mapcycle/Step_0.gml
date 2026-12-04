@@ -25,7 +25,7 @@ if (active && subfocus) {
 				hover_body = false
 			
 				if (!dragging_card) {
-					var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+					var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 					if (point_in_rectangle(mouse[0], mouse[1], left, top, left + width - exit_button.width-2, top + header_height)) {
 						hover_header = true
 					} else if (point_in_rectangle(mouse[0], mouse[1], left, top + header_height, left + width, top + height-1)) {
@@ -55,7 +55,7 @@ if (active && subfocus) {
 			card.exit_button.subfocus = true
 			if (card.clicked_header) {
 				drag_card = card
-				var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+				var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 				drag_anchor_x = mouse[0] - card.left
 				drag_anchor_y = mouse[1] - card.top
 				ds_list_delete(cards, i)
@@ -64,7 +64,7 @@ if (active && subfocus) {
 			}
 		}
 	} else {
-		var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+		var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 		drag_card.left = mouse[0] - drag_anchor_x
 		drag_card.top = mouse[1] - drag_anchor_y
 		drag_card.width = width

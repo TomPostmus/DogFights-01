@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"demo_ai_rrt_grid_path_field",
-    "path":"folders/Code/test/debug/demo/demo_ai_rrt_grid_path_field.yy",
+    "path":"folders/Code/debug/demo/demo_ai_rrt_grid_path_field.yy",
   },
   "parentObjectId":{
     "name":"obj_demo_engine_layer",

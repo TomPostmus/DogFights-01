@@ -8,8 +8,8 @@
   "name":"obj_ui_window_menu_buttons_list",
   "overriddenProperties":[],
   "parent":{
-    "name":"menu",
-    "path":"folders/Code/src/ui/menu.yy",
+    "name":"ui_window",
+    "path":"folders/Code/lib/ui/ui_window.yy",
   },
   "parentObjectId":{
     "name":"obj_ui_window",

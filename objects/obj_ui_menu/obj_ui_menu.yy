@@ -11,8 +11,8 @@
   "name":"obj_ui_menu",
   "overriddenProperties":[],
   "parent":{
-    "name":"menu",
-    "path":"folders/Code/src/ui/menu.yy",
+    "name":"ui_menu",
+    "path":"folders/Code/lib/ui/ui_menu.yy",
   },
   "parentObjectId":null,
   "persistent":true,

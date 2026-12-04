@@ -6,7 +6,7 @@
   "name":"test_obj_team",
   "parent":{
     "name":"game",
-    "path":"folders/Code/test/lobby/game.yy",
+    "path":"folders/Code/debug/automated_tests/src_tests/lobby/game.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

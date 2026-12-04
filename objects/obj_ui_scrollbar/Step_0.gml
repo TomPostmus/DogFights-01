@@ -45,7 +45,7 @@ bar.subfocus = subfocus
 
 if (active && subfocus) {
 	if (bar.click && dragging = false) {
-		var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+		var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 		dragging = true
 		drag_anchor_y = mouse[1] - bar.top
 	}
@@ -54,7 +54,7 @@ if (active && subfocus) {
 		button_up.subfocus = false
 		button_down.subfocus = false
 		
-		var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y()) 
+		var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y()) 
 		bar.click = true
 		var diff = ((mouse[1] - drag_anchor_y) - bar.top)/(height - button_up.height - button_down.height - parts_margin*2)
 		scroll_value += diff
@@ -68,7 +68,7 @@ if (active && subfocus) {
 	
 	//Scroll zone
 	if (scroll_zone_width > 0 && scroll_zone_height > 0) {
-		var mouse = window_to_gui_coordinates(window_mouse_get_x(), window_mouse_get_y())
+		var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
 		if (point_in_rectangle(mouse[0], mouse[1], scroll_zone_left, scroll_zone_top, scroll_zone_left + scroll_zone_width, scroll_zone_top + scroll_zone_height)) {
 			var scroll_speed = 0.2
 			scroll_value += scroll_speed*mouse_wheel_down() - scroll_speed*mouse_wheel_up()

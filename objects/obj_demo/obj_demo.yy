@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"demo",
-    "path":"folders/Code/test/debug/demo.yy",
+    "path":"folders/Code/debug/demo.yy",
   },
   "parentObjectId":null,
   "persistent":true,

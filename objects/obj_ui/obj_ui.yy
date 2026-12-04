@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"ui",
-    "path":"folders/Code/src/ui.yy",
+    "path":"folders/Code/lib/ui.yy",
   },
   "parentObjectId":null,
   "persistent":true,

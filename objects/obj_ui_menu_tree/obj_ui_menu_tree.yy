@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"menu",
-    "path":"folders/Code/src/ui/menu.yy",
+    "path":"folders/Code/src/2_MenuLayer/menu.yy",
   },
   "parentObjectId":null,
   "persistent":true,

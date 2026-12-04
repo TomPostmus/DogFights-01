@@ -14,7 +14,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"debug",
-    "path":"folders/Code/test/debug.yy",
+    "path":"folders/Code/debug.yy",
   },
   "parentObjectId":null,
   "persistent":true,
