@@ -95,8 +95,10 @@ delete_element = function(_element, _decouple=true) {
 function update_progeny_upstream(_element, _added_progeny) {
 	var _next_elem = _element
 	while (_next_elem != undefined) { // backtrack through parents until found root
+			
 		_next_elem.progeny += _added_progeny // increase progeny count
 		_next_elem = _next_elem.parent // go to parent
+		
 	}
 }
 
@@ -176,7 +178,7 @@ update_costs = function() {
 		var _element = elements[|i]
 	
 		compute_h_cost(_element) // compute H cost for element
-		_element.s_cost =_element.h_cost + _element.g_cost // compute S cost
+		_element.compute_s_cost() // compute S cost
 	}
 
 }

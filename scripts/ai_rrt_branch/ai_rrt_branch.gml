@@ -19,8 +19,12 @@ enum RRT_TYPE { // RRT element types
 }
 
 function AIRRTBranch(_parent) : AITreeElement(_parent) constructor {
-
 	
+	vitality = 1 // vitality score that is incremented upstream for branch that grows, decreases for stagnant branches
+
+	compute_s_cost = function() {
+		s_cost = max(0, h_cost + 1.0 * g_cost - vitality * 100)
+	}
 
 }
 
@@ -28,7 +32,7 @@ function AIRRTBranch(_parent) : AITreeElement(_parent) constructor {
 /// @param {real} y The y coordinate of the root element
 /// @param {real} th The theta/orientation of the root element
 /// @description Create an root element for the RRT
-function AIRRTBranchRoot(_x, _y, _th) : AITreeElement(undefined) constructor {
+function AIRRTBranchRoot(_x, _y, _th) : AIRRTBranch(undefined) constructor {
 
 	type = RRT_TYPE.ROOT
 	
@@ -93,7 +97,7 @@ function AIRRTBranchRoot(_x, _y, _th) : AITreeElement(undefined) constructor {
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {real} th The theta/orientation to turn to
 /// @description Create an turn element for the RRT
-function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
+function AIRRTBranchTurn(_parent, _th) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.TURN
 	
@@ -186,7 +190,7 @@ function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @description Create an straight element for the RRT
-function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AITreeElement(_parent) constructor {
+function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.STRAIGHT
 	
@@ -265,7 +269,7 @@ function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AITreeE
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @param {int} steering Whether to go left (1) or right (-1)
 /// @description Create an arc element for the RRT
-function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN, _arc_radius=RRT_R) : AITreeElement(_parent) constructor {
+function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN, _arc_radius=RRT_R) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.ARC
 	
