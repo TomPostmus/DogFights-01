@@ -1,3 +1,4 @@
+/// @description
 event_inherited()
 
 // Inputs from player
@@ -15,6 +16,10 @@ path_mode = AI_PATH_MODE.DESTINATION_BASED
 // TODO Issue-011: connect with central scheduler obj_ai_scheduler
 tree_update_frames = 1 // set timer lengths
 path_update_frames = 30
+
+// State machine
+sm_state = "freeze"
+sm_h_cost_threshold = AGRID_CELL_SIZE * 2
 
 // A* Grid properties
 agrid_cell_size = 16 // TODO: refactor to cell_size
@@ -281,126 +286,75 @@ insert_path = function(_path) {
 				
 }
 
-// Constructor for A* cell object
-agrid_cell = function(_lyer, _parent, _i, _j) constructor {
-	lyer = _lyer // A* grid layer object that cell belongs to
-	parent = _parent // parent cell struct
-	i = _i
-	j = _j
-	
-	h_cost = lyer.cost_field(i * lyer.agrid_cell_size, j * lyer.agrid_cell_size) // heuristic (H) cost defined by APF layer, updated in step
-	g_cost = parent == undefined ? 0 : (parent.g_cost + lyer.agrid_cell_size) // G cost, based on parent G cost plus one cell dimension
-	s_cost = h_cost + g_cost // S cost, sum of G and H costs
-	
-	children = ds_list_create() // list of children cells
-	child_count = 0 // how many n-grand-children it has
-	orientation = undefined // orientation of cell if it is part of A* path
-	p_cost = undefined // path cost of cell if it is part of A* path
-	
-	// Store in data structures
-	if (lyer.agrid_grid[# i, j] != undefined)
-		show_error("Not allowing A* Grid cells to be overwritten. Call destroy() first on this cell.", true)
-	lyer.agrid_grid[# i, j] = self // put self in grid and list
-	ds_list_add(lyer.agrid_list, self)
-	mp_grid_clear_cell(lyer.agrid_mp_grid, i, j) // remove forbidden cell at location in MP grid
-	
-	open = true // whether is open for exploration
-	ds_list_add(lyer.agrid_list_open, self) // add to open list
-	
-	// Explore neighbours of A* cell
-	static explore = function() {
-		
-		// explore open cells to north, east, south, west of chosen cell
-		var _obst_grid = obj_ai_topology.grid // MP grid of obstacles from topology manager
-		var _agrid_grid = lyer.agrid_grid
-		var _agrid_cell = lyer.agrid_cell // constructor method for creating cell
-		var _n_children_before = ds_list_size(children) // amount of children before
-		if (i+1 < ds_grid_width(_agrid_grid) && mp_grid_get_cell(_obst_grid, i+1, j) != -1 && _agrid_grid[# i+1, j] == undefined) // if east is in grid range, not occupied by obstacle, and not part of the A* grid graph yet
-			ds_list_add(children, new _agrid_cell(lyer, self, i+1, j)) // add to children
-		if (j+1 < ds_grid_height(_agrid_grid) && mp_grid_get_cell(_obst_grid, i, j+1) != -1 && _agrid_grid[# i, j+1] == undefined)
-			ds_list_add(children, new _agrid_cell(lyer, self, i, j+1))
-		if (i-1 >= 0 && mp_grid_get_cell(_obst_grid, i-1, j) != -1 && _agrid_grid[# i-1, j] == undefined)
-			ds_list_add(children, new _agrid_cell(lyer, self, i-1, j))
-		if (j-1 >= 0 && mp_grid_get_cell(_obst_grid, i, j-1) != -1 && _agrid_grid[# i, j-1] == undefined)
-			ds_list_add(children, new _agrid_cell(lyer, self, i, j-1))
-					
-		open = false // no longer open
-		var _list_i = ds_list_find_index(lyer.agrid_list_open, self)
-		ds_list_delete(lyer.agrid_list_open, _list_i) // remove from open list	
-		
-		var _n_added = ds_list_size(children) - _n_children_before // how many children were added
-		var _cell = self
-		while(_cell != undefined) {
-			_cell.child_count += _n_added // add number of added children to child count of _cell
-			_cell = _cell.parent // propagate upwards through parents
-		}
-	}
-	
-	// Destroy A* Grid cell
-	static destroy = function(_decouple=true) {
-		lyer.agrid_grid[# i, j] = undefined // remove self from grid and list
-		var _list_i = ds_list_find_index(lyer.agrid_list, self)
-		ds_list_delete(lyer.agrid_list, _list_i)
-		mp_grid_add_cell(lyer.agrid_mp_grid, i, j) // mark cell as free again in MP grid
-		
-		if (open) { // remove from open list, if it is in there
-			_list_i = ds_list_find_index(lyer.agrid_list_open, self)
-			ds_list_delete(lyer.agrid_list_open, _list_i)
-		}
-		
-		_list_i = ds_list_find_index(lyer.agrid_path, self) // remove self from path if in there
-		if (_list_i != -1)
-			ds_list_delete(lyer.agrid_path, _list_i)
-		
-		if (lyer.agrid_curcell = self) // reset current cell variable if equals to self
-			lyer.agrid_curcell = undefined
-		
-		for (var _i = 0; _i < ds_list_size(children); _i ++)
-			children[|_i].destroy(false) // destroy children withouth decoupling them from their parents (parents are also destroyed)
-		ds_list_destroy(children) // finally destroy children list
-			
-		if (_decouple && parent != undefined) { // if decouple flag is set and has parent
-			_list_i = ds_list_find_index(parent.children, self) // find self in parent links list
-			ds_list_delete(parent.children, _list_i) // remove self from list
-			if (!parent.open) { // add parent again to open list 
-				parent.open = true
-				ds_list_add(lyer.agrid_list_open, parent)
-			}
-			
-			var _n_destroyed = child_count + 1 // how many n-grand-children are being removed
-			var _cell = parent
-			while(_cell != undefined) {
-				_cell.child_count -= _n_destroyed // subtract number of destroyed n-grand-children from n-grand-parent
-				_cell = _cell.parent // propagate upwards through parents
-			}
-		}
-	}
-}
+/// @description From an x, y position, compute the cell that is furthest up the path, and still visible. And nearest cell in path.
+/// @param {real} x The x position to check from
+/// @param {real} y The y position to check from
+/// @returns {[AIGridCell]} Array containing the furthest visible and nearest cell. Returns [undefined, undefined] if no cell visible from point
+/// @context obj_ai_grid_planner
+compute_furthest_and_nearest_visible_cell = function(_x, _y) {
 
-// Cost field for RRT layer
-cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
-	
-	if (ds_list_size(path) == 0) // if no path, return zero cost
-		return 0
-				
+	var _furthest_visible_cell = undefined
 	var _least_distance = infinity
-	var _nearest_cell
+	var _nearest_cell = undefined
 	for (var i = 0; i < ds_list_size(path); i ++) {
 		var _cell = path[|i]
-					
-		var _cell_x = (_cell.i + 0.5) * AGRID_CELL_SIZE // x, y coordinates of center of cell
-		var _cell_y = (_cell.j + 0.5) * AGRID_CELL_SIZE
-					
-		var _dist = point_distance(_x, _y, _cell_x, _cell_y)
-		if (_dist < _least_distance) {
-			_least_distance = _dist
-			_nearest_cell = _cell
+		
+		var _line_collision = true
+		for (var j = 0; j < array_length(obj_ai_topology.obstr_objects); j ++) { // check line collision with current node
+			if (instance_exists(collision_line(_x, _y, _cell.cx, _cell.cy, obj_ai_topology.obstr_objects[j], false, false))) {
+				_line_collision = false
+				break
+			}
+		}
+		
+		if (_line_collision) {
+			_furthest_visible_cell = _cell
+			
+			var _dist = point_distance(_x, _y, _cell.cx, _cell.cy)
+			if (_dist < _least_distance) {
+				_least_distance = _dist
+				_nearest_cell = _cell
+			}
 		}
 	}
-				
-	// compute cost as distance to nearest path cell plus path cost of that cell, plus angle difference with orientation
-	var _orientation_cost = 50 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
-	return 0.3 *_least_distance + 1.0 * _nearest_cell.p_cost + _orientation_cost
+	
+	return [_furthest_visible_cell, _nearest_cell]
+
+}
+
+/// @description Cost field for RRT layer. Compute H cost based on 3D position (x, y, th) for RRT element, based on grid path
+/// @param {real} x The x coordinate of the RRT element
+/// @param {real} y The y coordinate of the RRT element
+/// @param {real} th The th coordinate of the RRT element
+/// @returns {real} The computed H cost
+/// @context obj_ai_grid_planner
+cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
+	
+	if (!root) // if no grid tree, return zero cost
+		return 0
+	if (ds_list_size(path) == 0) // if no path, return zero cost
+		return 0
+	
+	var _cost = 0
+	
+	// Get furthest visible cell and nearest cell
+	var _result = compute_furthest_and_nearest_visible_cell(_x, _y)
+	var _furthest_visible_cell = _result[0] ?? root // if no cell is visible from x,y; use root
+	var _nearest_cell = _result[1] ?? root
+	
+	// Distance field to furthest visible cell
+	var _dir = point_direction(_x, _y, _furthest_visible_cell.cx, _furthest_visible_cell.cy)
+	var _dist = point_distance(_x, _y, _furthest_visible_cell.cx, _furthest_visible_cell.cy)
+	var _orientation_cost = 30 * (1 - dcos(angle_difference(_th, _dir)))
+	_cost += _furthest_visible_cell.p_cost + _dist + _orientation_cost
+	
+	// Distance-weighed orienation field to nearest cell
+	var _radius = 60 // radius within which the orientation cost is felt
+	_dist = point_distance(_x, _y, _nearest_cell.cx, _nearest_cell.cy)
+	_orientation_cost = 30 * (1 - dcos(angle_difference(_th, _nearest_cell.th)))
+	_cost += _orientation_cost * max(0, _radius - _dist) / _radius + min(_dist, _radius)
+	
+	return _cost
 			
 }
 		
@@ -408,44 +362,20 @@ cost_field_rrt = function(_x, _y, _th) { // compute cost based on 3D position
 // Draw A* Grid layer
 draw = function(_path_ghost=false) {
 	
-	var _list = _path_ghost ? path : elements // if path ghost is set, draw only path, otherwise full grid
-	
-	for (var i = 0; i < ds_list_size(_list); i ++) {
-		var _cell = _list[|i]
-	
-		var _cell_x = _cell.i * AGRID_CELL_SIZE
-		var _cell_y = _cell.j * AGRID_CELL_SIZE
-		var _cell_cx = _cell_x + AGRID_CELL_SIZE / 2
-		var _cell_cy = _cell_y + AGRID_CELL_SIZE / 2
-	
-		draw_set_colour(
-			_cell == root ? c_yellow :
-			((_path_ghost || ds_list_find_index(path, _cell) != -1) ? c_lime 
-			: c_blue)) //(_cell.open ? c_red : c_blue) TODO: visualize open cells if using open functionality
-	
-		draw_set_alpha(0.2)
-		draw_rectangle(_cell_x, _cell_y, _cell_x + AGRID_CELL_SIZE, _cell_y + AGRID_CELL_SIZE, false)
-		draw_set_alpha(1)
-		
-		if (_cell.p_cost != undefined) {
-			draw_set_halign(fa_center)
-			draw_text(_cell_cx, _cell_cy, round(_cell.p_cost))
-			draw_set_halign(fa_left)
+	// Draw grid tree
+	draw_set_colour(c_blue)
+	if (!_path_ghost)
+		for (var i = 0; i < ds_list_size(elements); i ++) {
+			//if (ds_list_find_index(path, elements[|i]) == -1) // do not double draw grid cell that are part of path
+				elements[|i].draw()
 		}
-		
-		for (var j = 0; j < ds_list_size(_cell.children); j ++) { // loop through children
-			var _child = _cell.children[|j]
-			
-			var _thickness = 0.5 + 0.5 * ceil(_child.progeny / 6.25) // visualising thickness of edge based on childcount of node
-			draw_line_width(_cell_cx, _cell_cy, (_child.i + 0.5) * AGRID_CELL_SIZE, (_child.j + 0.5) * AGRID_CELL_SIZE, _thickness) // draw line from cell to child
-		}
-		
-		//var _r = 5
-		//if (_cell.th != undefined)
-		//	draw_arrow(_cell_x + AGRID_CELL_SIZE/2, _cell_y + AGRID_CELL_SIZE/2,
-		//		_cell_x + AGRID_CELL_SIZE/2 + lengthdir_x(_r, _cell.th), 
-		//		_cell_y + AGRID_CELL_SIZE/2 + lengthdir_y(_r, _cell.th), 2)
 	
+	// Draw path
+	for (var i = 0; i < ds_list_size(path); i ++) {
+		var _cell = path[|i]
+		
+		draw_set_colour(_cell == root ? c_yellow : c_lime)
+		_cell.draw()
 	}
 
 }

@@ -12,5 +12,10 @@ function AITreeElement(_parent) constructor {
 	function cleanup() {	
 		ds_list_destroy(children)
 	}
+	
+	// TODO: add jsdoc
+	compute_s_cost = function() {
+		s_cost = h_cost + g_cost
+	}
 
 }

@@ -1,5 +1,7 @@
 /// @description Demo parent
 
+persistent = true
+
 /// @function start()
 /// @description Starts demo
 /// @context obj_demo

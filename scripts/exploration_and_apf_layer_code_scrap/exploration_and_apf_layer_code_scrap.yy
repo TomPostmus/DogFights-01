@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"exploration_and_apf_layer_code_scrap",
   "parent":{
-    "name":"player_ai",
-    "path":"folders/Code/src/player/player_ai.yy",
+    "name":"Legacy",
+    "path":"folders/Legacy.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

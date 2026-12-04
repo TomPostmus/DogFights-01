@@ -9,7 +9,7 @@
 #macro RRT_STEERSHIFT_PEN 0
 #macro RRT_REVERSE_PEN 0 // how much to penalise reverse gear elements
 #macro RRT_STRAIGHT_LEN 20 // lengths of straight branches tree is built with
-#macro RRT_ARC_LEN 20 // length of arc branches in degrees
+#macro RRT_ARC_LEN 22.5 // length of arc branches in degrees
 
 enum RRT_TYPE { // RRT element types
 	ROOT,
@@ -18,26 +18,45 @@ enum RRT_TYPE { // RRT element types
 	ARC
 }
 
-//function AIRRTBranch(_parent, _x, _y, _th) : AITreeElement(_parent) {
+function AIRRTBranch(_parent) : AITreeElement(_parent) constructor {
+	
+	vitality = 1 // vitality score that is incremented upstream for branch that grows, decreases for stagnant branches
 
+	compute_s_cost = function() {
+		s_cost = max(0, h_cost + 1.0 * g_cost - vitality * 100)
+	}
 
-//}
+}
 
 /// @param {real} x The x coordinate of the root element
 /// @param {real} y The y coordinate of the root element
 /// @param {real} th The theta/orientation of the root element
 /// @description Create an root element for the RRT
-function AIRRTBranchRoot(_x, _y, _th) : AITreeElement(undefined) constructor {
+function AIRRTBranchRoot(_x, _y, _th) : AIRRTBranch(undefined) constructor {
 
 	type = RRT_TYPE.ROOT
 	
 	gear = 0
 	steering = 0
 	
-	x = _x
-	y = _y
-	th = _th
+	// Begin point
+	x_begin = _x
+	y_begin = _y
+	th_begin = _th
 	
+	/// @description Compute endpoint based on begin point
+	/// @context AIRRTBranchRoot
+	compute_endpoint = function() {
+	
+		x = x_begin
+		y = y_begin
+		th = th_begin
+	
+	}
+	
+	compute_endpoint()
+	
+	// Compute G cost
 	g_cost = 0
 	
 	/// @description Draw root element as circle with arrow
@@ -54,13 +73,31 @@ function AIRRTBranchRoot(_x, _y, _th) : AITreeElement(undefined) constructor {
 	collision_free = function(_col_slider) {
 		return true
 	}
+	
+	/// @description Recenter element on 3D coordinate
+	/// @param {real} x The new x of the begin point of the element
+	/// @param {real} y The new y of the begin point of the element
+	/// @param {real} th The new th of the begin point of the element
+	/// @context AIRRTBranchRoot
+	recenter = function(_x, _y, _th) {
+		
+		x_begin = _x
+		y_begin = _y
+		th_begin = _th
+		
+		compute_endpoint()
+		
+		for (var i = 0; i < ds_list_size(children); i ++)
+			children[|i].recenter(x, y, th)
+	
+	} // TODO: place this function in generic AIRRTBranch parent?
 
 }
 
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {real} th The theta/orientation to turn to
 /// @description Create an turn element for the RRT
-function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
+function AIRRTBranchTurn(_parent, _th) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.TURN
 	
@@ -69,12 +106,23 @@ function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
 
 	gear = 0
 	steering = sign(turn_ang_diff)
-
-	x = _parent.x
-	y = _parent.y
-	th = _th
 	
+	// Begin point
+	x_begin = _parent.x 
+	y_begin = _parent.y
 	th_begin = _parent.th
+	
+	/// @description Compute endpoint based on begin point
+	/// @context AIRRTBranchTurn
+	compute_endpoint = function() {
+	
+		x = x_begin
+		y = y_begin	
+		th = th_begin + turn_ang_diff
+	
+	}
+	
+	compute_endpoint()
 	
 	// Compute G cost
 	var _time = turn_ang_len / 360 * RRT_TURN_TIME // est. time (in steps) to complete element
@@ -118,28 +166,58 @@ function AIRRTBranchTurn(_parent, _th) : AITreeElement(_parent) constructor {
 			_d += _precision
 		}
 	}
+	
+	/// @description Recenter element on 3D coordinate
+	/// @param {real} x The new x of the begin point of the element
+	/// @param {real} y The new y of the begin point of the element
+	/// @param {real} th The new th of the begin point of the element
+	/// @context AIRRTBranchTurn
+	recenter = function(_x, _y, _th) {
+		
+		x_begin = _x
+		y_begin = _y
+		th_begin = _th
+		
+		compute_endpoint()
+		
+		for (var i = 0; i < ds_list_size(children); i ++)
+			children[|i].recenter(x, y, th)
+	
+	}
 
 }
 
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @description Create an straight element for the RRT
-function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructor {
+function AIRRTBranchStraight(_parent, _gear, _length=RRT_STRAIGHT_LEN) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.STRAIGHT
+	
+	length = _length
 	
 	gear = _gear
 	steering = 0
 	
-	x = _parent.x + lengthdir_x(gear * RRT_STRAIGHT_LEN, _parent.th) // coordinates of endpoint
-	y = _parent.y + lengthdir_y(gear * RRT_STRAIGHT_LEN, _parent.th)
-	th = _parent.th
-	
+	// Begin point
 	x_begin = _parent.x
 	y_begin = _parent.y
+	th_begin = _parent.th
+		
+	/// @description Compute endpoint based on begin point
+	/// @context AIRRTBranchTurn
+	compute_endpoint = function() {
+	
+		x = x_begin + lengthdir_x(gear * length, th_begin)
+		y = y_begin + lengthdir_y(gear * length, th_begin)
+		th = th_begin	
+	
+	}
+	
+	compute_endpoint()	
 	
 	// Compute G cost
-	var _time = RRT_STRAIGHT_LEN / RRT_V // est. time (in steps) to complete element
+	var _time = length / RRT_V // est. time (in steps) to complete element
 	var _analogous_dist = _time * RRT_V // distance analogous to time if player were to walk in a straight line in _time time. This is to keep G cost distance-based and consistent between all element types, and comparable to distance-based H cost
 	g_cost = _parent.g_cost + _analogous_dist + RRT_GEARSHIFT_PEN * abs(_parent.gear - gear) + RRT_STEERSHIFT_PEN * abs(_parent.steering - steering) + RRT_REVERSE_PEN * (gear < 0) // compute G cost (in A* terms) for this element based on base G cost from parent
 	
@@ -166,30 +244,62 @@ function AIRRTBranchStraight(_parent, _gear) : AITreeElement(_parent) constructo
 		return true
 	}
 	
+	/// @description Recenter element on 3D coordinate
+	/// @param {real} x The new x of the begin point of the element
+	/// @param {real} y The new y of the begin point of the element
+	/// @param {real} th The new th of the begin point of the element
+	/// @context AIRRTBranchStraight
+	recenter = function(_x, _y, _th) {
+		
+		// Begin point
+		x_begin = _x
+		y_begin = _y
+		th_begin = _th
+	
+		compute_endpoint()
+		
+		for (var i = 0; i < ds_list_size(children); i ++)
+			children[|i].recenter(x, y, th)
+	
+	}
+	
 }
 
 /// @param {AIRRTBranch} parent The parent branch to which element is attached
 /// @param {int} gear Whether to go forwards (1) or backwards (-1)
 /// @param {int} steering Whether to go left (1) or right (-1)
 /// @description Create an arc element for the RRT
-function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) constructor {
+function AIRRTBranchArc(_parent, _gear, _steering, _arc_length=RRT_ARC_LEN, _arc_radius=RRT_R) : AIRRTBranch(_parent) constructor {
 
 	type = RRT_TYPE.ARC
+	
+	arc_length = _arc_length
+	arc_radius = _arc_radius
 	
 	gear = _gear
 	steering = _steering
 	
-	center_x = _parent.x + lengthdir_x(RRT_R, _parent.th + _steering * 90) // center position of arc
-	center_y = _parent.y + lengthdir_y(RRT_R, _parent.th + _steering * 90) // either left or right from start pos (depending on left or right steering)
-	
-	x = center_x + lengthdir_x(RRT_R, _parent.th - _steering * 90 + _gear * _steering * RRT_ARC_LEN)
-	y = center_y + lengthdir_y(RRT_R, _parent.th - _steering * 90 + _gear * _steering * RRT_ARC_LEN)
-	th = _parent.th + gear * steering * RRT_ARC_LEN
-	
+	// Begin point
+	x_begin = _parent.x
+	y_begin = _parent.y
 	th_begin = _parent.th
+		
+	/// @description Compute endpoint based on begin point
+	/// @context AIRRTBranchTurn
+	compute_endpoint = function() {
+	
+		center_x = x_begin + lengthdir_x(arc_radius, th_begin + gear * steering * 90) // center position of arc
+		center_y = y_begin + lengthdir_y(arc_radius, th_begin + gear * steering * 90) // either left or right from start pos (depending on left or right steering)
+		x = center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * arc_length)
+		y = center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * arc_length)
+		th = th_begin + steering * arc_length
+	
+	}
+	
+	compute_endpoint()
 	
 	// Compute G cost
-	var _time = RRT_ARC_LEN / 360 * RRT_TURN_TIME // est. time (in steps) to complete element
+	var _time = arc_length / 360 * RRT_TURN_TIME // est. time (in steps) to complete element
 	var _analogous_dist = _time * RRT_V // distance analogous to time if player were to walk in a straight line in _time time. This is to keep G cost distance-based and consistent between all element types, and comparable to distance-based H cost
 	g_cost = _parent.g_cost + _analogous_dist * 0.5 + RRT_GEARSHIFT_PEN * abs(_parent.gear - gear) + RRT_STEERSHIFT_PEN * abs(_parent.steering - steering) // compute G cost (in A* terms) for this element based on base G cost from parent
 	
@@ -198,27 +308,27 @@ function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) cons
 	draw = function() {
 		var _precision = 10 // precision in degrees of arc drawing
 		var _d_start = 0 // start of line segment
-		var _d_end = gear * steering * _precision // end of line segment
+		var _d_end = _precision // end of line segment
 		var _last_iter = false
 			
 		while (true) {
-			if (abs(_d_end) > RRT_ARC_LEN) {
-				_d_end = gear * steering * RRT_ARC_LEN // cap at length
+			if (_d_end > arc_length) {
+				_d_end = arc_length // cap at length
 				_last_iter = true
 			}
 		
 			draw_line_width( // draw line segment
-				center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + _d_start), // draw from center
-				center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + _d_start),
-				center_x + lengthdir_x(RRT_R, th_begin - steering * 90 + _d_end),
-				center_y + lengthdir_y(RRT_R, th_begin - steering * 90 + _d_end), 1
+				center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * _d_start), // draw from center
+				center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * _d_start),
+				center_x + lengthdir_x(arc_radius, th_begin - gear * steering * 90 + steering * _d_end),
+				center_y + lengthdir_y(arc_radius, th_begin - gear * steering * 90 + steering * _d_end), 1
 			)
 					
 			if (_last_iter)
 				break
 			
-			_d_start += gear * steering * _precision
-			_d_end += gear * steering * _precision		
+			_d_start += _precision
+			_d_end += _precision		
 		}
 	}
 	
@@ -240,6 +350,26 @@ function AIRRTBranchArc(_parent, _gear, _steering) : AITreeElement(_parent) cons
 		}
 		
 		return true
+	}
+		
+	/// @description Recenter element on 3D coordinate
+	/// @param {real} x The new x of the begin point of the element
+	/// @param {real} y The new y of the begin point of the element
+	/// @param {real} th The new th of the begin point of the element
+	/// @context AIRRTBranchArc
+	recenter = function(_x, _y, _th) {
+		
+		// Begin point
+		x_begin = _x
+		y_begin = _y
+		th_begin = _th
+	
+		// End point
+		compute_endpoint()
+		
+		for (var i = 0; i < ds_list_size(children); i ++)
+			children[|i].recenter(x, y, th)
+	
 	}
 	
 }
