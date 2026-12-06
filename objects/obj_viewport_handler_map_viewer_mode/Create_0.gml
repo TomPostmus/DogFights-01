@@ -6,8 +6,8 @@ mouse_previous_y = 0
 
 view_speed_x = 0
 view_speed_y = 0
-view_zoom_step_size = 50
-view_zoom_minimum_width = 100
+view_zoom_step_proportion = 1.09
+view_zoom_minimum_width = 30
 
 /// @description Check if the mouse position is within viewport bounds
 /// @context obj_viewport_handler_map_viewer_mode
