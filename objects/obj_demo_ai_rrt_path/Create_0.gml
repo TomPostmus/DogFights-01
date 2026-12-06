@@ -157,5 +157,6 @@ notify_on_engine_room_start = function() {
 	linear_path_respawn_timers = array_create(array_length(linear_path_generators), 0)
 	
 	obj_viewport_controller.set_viewport_overview_mode(0) // set overview mode of viewport
+	obj_viewport_controller.set_viewport_map_viewer_mode(0) // set to map viewer mode, TODO: remove
 	
 }

@@ -281,6 +281,7 @@
     {"id":{"name":"obj_ui_window","path":"objects/obj_ui_window/obj_ui_window.yy",},},
     {"id":{"name":"obj_ui","path":"objects/obj_ui/obj_ui.yy",},},
     {"id":{"name":"obj_viewport_controller","path":"objects/obj_viewport_controller/obj_viewport_controller.yy",},},
+    {"id":{"name":"obj_viewport_handler_map_viewer_mode","path":"objects/obj_viewport_handler_map_viewer_mode/obj_viewport_handler_map_viewer_mode.yy",},},
     {"id":{"name":"obj_weapon_gun_lupara","path":"objects/obj_weapon_gun_lupara/obj_weapon_gun_lupara.yy",},},
     {"id":{"name":"obj_weapon_gun_shotgun","path":"objects/obj_weapon_gun_shotgun/obj_weapon_gun_shotgun.yy",},},
     {"id":{"name":"obj_weapon_gun_striker","path":"objects/obj_weapon_gun_striker/obj_weapon_gun_striker.yy",},},

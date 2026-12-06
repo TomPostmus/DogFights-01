@@ -2,6 +2,7 @@
 nr_viewports = 1
 viewport_to_player = array_create(8, noone) // array mapping a viewport id to a player
 viewport_mode = array_create(8, "follow_player")
+viewport_handlers = array_create(8, noone) // map from viewport id to viewport handler object
 
 /// @function activate_viewports(room_index)
 /// @description Enable viewports for a given room
@@ -36,8 +37,9 @@ function follow_player(_viewport_id, _player) {
 /// @param {int} viewport_id The id of the viewport for which to set the mode
 /// @context obj_viewport_controller
 function set_viewport_follow_player_mode(_viewport_id) {
-	
+		
 	viewport_mode[_viewport_id] = "follow_player" // set mode to follow player
+	instance_destroy(viewport_handlers[_viewport_id]) // clear handler
 	
 }
 
@@ -47,6 +49,7 @@ function set_viewport_follow_player_mode(_viewport_id) {
 function set_viewport_overview_mode(_viewport_id) {
 	
 	viewport_mode[_viewport_id] = "overview"
+	instance_destroy(viewport_handlers[_viewport_id]) // clear handler
 	
 	var gm_camera = view_get_camera(_viewport_id);
 	
@@ -64,6 +67,18 @@ function set_viewport_overview_mode(_viewport_id) {
 	// Set view size and position
 	camera_set_view_size(gm_camera, _view_w, _view_h) // scale and position camera to capture room
 	camera_set_view_pos(gm_camera, (room_width - _view_w) / 2, (room_height - _view_h) / 2)
-	// TODO: set view at room start? Now it only does it when this function gets called, however in the meantime rooms could change
+	
+}
+
+/// @description Set the mode of a viewport to map viewer, which allows the viewport to be controlled with the mouse much like a map viewer
+/// @param {int} viewport_id The id of the viewport for which to set the mode
+/// @context obj_viewport_controller
+function set_viewport_map_viewer_mode(_viewport_id) {
+
+	viewport_mode[_viewport_id] = "map_viewer"
+	instance_destroy(viewport_handlers[_viewport_id]) // clear handler
+	create_controllers(obj_viewport_handler_map_viewer_mode, {  // create new handler
+		viewport_id: _viewport_id
+	})
 	
 }
