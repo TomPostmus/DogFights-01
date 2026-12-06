@@ -24,6 +24,7 @@ if (mouse_check_button_pressed(mb_left) && mouse_is_in_viewport()) {
 	mouse_previous_x = display_mouse_get_x()
 	mouse_previous_y = display_mouse_get_y()
 	
+	// Check button release
 	if (!mouse_check_button(mb_left))
 		mouse_hold = false
 
@@ -39,3 +40,31 @@ var _camera_x = camera_get_view_x(_gm_camera) // get current camera position
 var _camera_y = camera_get_view_y(_gm_camera)
 		
 camera_set_view_pos(_gm_camera, _camera_x + view_speed_x, _camera_y + view_speed_y)
+
+// Mouse scroll event
+var _scroll_direction = mouse_wheel_up() - mouse_wheel_down()
+if (_scroll_direction != 0 && mouse_is_in_viewport()) {
+
+	// Compute zoom delta
+	var _camera_w = camera_get_view_width(_gm_camera) // get current camera dimensions
+	var _camera_h = camera_get_view_height(_gm_camera)
+	var _aspect = _camera_w / _camera_h
+	
+	var _width_delta = _scroll_direction * view_zoom_step_size
+	_width_delta = max(view_zoom_minimum_width,  _camera_w + _width_delta) - _camera_w // cap new width at minimum width
+	
+	var _height_delta = _width_delta / _aspect
+	
+	// Update camera zoom
+	camera_set_view_size(_gm_camera, _camera_w + _width_delta, _camera_h + _height_delta)
+	
+	// Center position around mouse
+	var _mouse_viewport_x = display_mouse_get_x() - view_xport[viewport_id] // mouse position in viewport
+	var _mouse_viewport_y = display_mouse_get_y() - view_yport[viewport_id]
+	
+	_camera_x -= _width_delta * (_mouse_viewport_x / view_wport[viewport_id]) // new position such that mouse remains at same world coordinate
+	_camera_y -= _height_delta * (_mouse_viewport_y / view_hport[viewport_id])
+	
+	camera_set_view_pos(_gm_camera, _camera_x, _camera_y)
+
+}

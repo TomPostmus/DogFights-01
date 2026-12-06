@@ -6,6 +6,8 @@ mouse_previous_y = 0
 
 view_speed_x = 0
 view_speed_y = 0
+view_zoom_step_size = 50
+view_zoom_minimum_width = 100
 
 /// @description Check if the mouse position is within viewport bounds
 /// @context obj_viewport_handler_map_viewer_mode
@@ -31,8 +33,9 @@ display_to_world_coordinates = function(_display_x, _display_y) {
 	var _gm_camera = view_get_camera(viewport_id);
 
 	return [
-		_display_x / display_get_width() * camera_get_view_width(_gm_camera),
-		_display_y / display_get_height() * camera_get_view_height(_gm_camera),
+		_display_x / view_wport[viewport_id] * camera_get_view_width(_gm_camera),
+		_display_y / view_hport[viewport_id] * camera_get_view_height(_gm_camera),
 	]
+	// note that this function does not account for viewport offset and camera position yet
 
 }
