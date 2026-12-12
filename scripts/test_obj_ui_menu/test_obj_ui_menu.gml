@@ -50,6 +50,22 @@ suite(function() {
 			instance_destroy(_window)
 		
 		})
+		
+		test("destroy_menu_destroys_windows", function () {		
+			
+			var _menu = create(0, 0, obj_ui_menu)
+			var _window1 = create(0, 0, obj_ui_window)
+			var _window2 = create(0, 0, obj_ui_window)
+			
+			_menu.add_window(_window1)
+			_menu.add_window(_window2)
+			
+			instance_destroy(_menu)
+			
+			expect(instance_exists(_window1)).toBeFalsy()
+			expect(instance_exists(_window2)).toBeFalsy()
+		
+		})
 	
 	})
 

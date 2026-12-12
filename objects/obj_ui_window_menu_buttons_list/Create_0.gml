@@ -30,7 +30,7 @@ function add_button() {
 	_button.height = button_h
 	_button.text_font = ft_menu_title
 	
-	ds_list_add(elements, _button) // add to elements
+	add_element(_button) // add to elements
 	element_positions[? _button] = [margin, 30 + margin + button_y]	
 	button_y += _button.height + margin // move accumulated y position down
 	

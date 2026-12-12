@@ -3,7 +3,7 @@ event_inherited()
 active = false
 click_outside = false
 
-elements = ds_list_create() // sub elements of this window
+elements = ds_list_create() // elements of this window
 element_positions = ds_map_create()
 
 // Colours
@@ -39,6 +39,29 @@ rb_corn_snip = false
 corner_size = 30 // size of the snipped part
 vertices_border = undefined // list of tuples that are the vertices of the window border, defined in linestrip order
 vertices_backg = undefined // list of tuples that are the vertices of the window background, defined in triangle list order
+
+/// @description Add element to elements list
+/// @param {obj_ui_element} element The element to add
+/// @context obj_ui_window
+add_element = function(_element) {
+	
+	ds_list_add(elements, _element)
+	_element.command_pipeline_parent = id // set command pipeline parent
+
+}
+
+/// @description Remove element from elements list
+/// @param {obj_ui_element} element The element to remove
+/// @context obj_ui_window
+remove_element = function(_element) {
+
+	var _list_i = ds_list_find_index(elements, _element)
+	if (_list_i == -1)
+		show_error("Could not remove element that is not part of window's element list.", true)
+		
+	ds_list_delete(elements, _list_i)
+
+}
 
 // Update vertices shape of window
 function update_vertices() {

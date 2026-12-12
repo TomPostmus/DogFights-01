@@ -1,10 +1,4 @@
-for (var i = 0; i < ds_list_size(elements); i ++) {
-	instance_destroy()
-}
-ds_list_destroy(elements)
-ds_map_destroy(element_positions)
-
-if (vertices_border != undefined)
-	ds_list_destroy(vertices_border)
-if (vertices_backg != undefined)
-	ds_list_destroy(vertices_backg)
+/// @description Destroy children here instead of Cleanup, to avoid double cleanup when game ends
+for (var i = 0; i < ds_list_size(elements); i ++)
+	with(elements[|i])
+		instance_destroy()

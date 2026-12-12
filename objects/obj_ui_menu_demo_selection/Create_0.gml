@@ -3,11 +3,11 @@ event_inherited();
 
 // Create main window
 window = create_ui(0, 0, obj_ui_window_menu_buttons_list)
+window.title = "Choose a demo"
 window.button_h = 40
 obj_ui_window_controller.center_window(window)
-ds_list_add(windows, window)
+add_window(window)
 
-window.title = "Choose a demo"
 
 // Demos
 demo_buttons = ds_list_create()

@@ -3,10 +3,9 @@ event_inherited();
 
 // Create main window
 window = create_ui(0, 0, obj_ui_window_menu_buttons_list)
-obj_ui_window_controller.center_window(window)
-ds_list_add(windows, window) // add main menu window to windows
-
 window.title = "DogFights"
+obj_ui_window_controller.center_window(window)
+add_window(window) // add main menu window to windows
 
 // Add buttons
 var _button_start_game = window.add_button()
