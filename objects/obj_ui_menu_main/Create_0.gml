@@ -16,7 +16,7 @@ var _button_demos = undefined
 if (obj_init.debug) { // if game runs in debug mode
 	_button_demos = window.add_button() // demos become visible
 	_button_demos.text = "Demos"
-	_button_demos.clicked_callback = method(id, function() {emit_command(new UICommandMenuStepIn(obj_ui_menu_demo_selection))})
+	_button_demos.clicked_callback = function() {emit_command(new UICommandMenuStepIn(obj_ui_menu_demo_selection))}
 }
 
 var _button_settings = window.add_button()

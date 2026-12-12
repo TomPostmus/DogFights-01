@@ -1,3 +1,5 @@
+event_inherited()
+
 active = false
 click_outside = false
 
