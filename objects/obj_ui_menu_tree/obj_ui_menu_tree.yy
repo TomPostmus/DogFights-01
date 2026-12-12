@@ -12,7 +12,10 @@
     "name":"ui_menu",
     "path":"folders/Code/lib/ui/ui_menu.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_ui_pipeline_node",
+    "path":"objects/obj_ui_pipeline_node/obj_ui_pipeline_node.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

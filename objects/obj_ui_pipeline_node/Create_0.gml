@@ -7,7 +7,7 @@ handled_commands = ds_map_create() // contains handler functions for UICommand t
 emit_command = function(_command) {
 	
 	if (instance_exists(pipeline_parent))
-		pipeline_parent.handle(_command)
+		pipeline_parent.handle_command(_command)
 		
 }
 
@@ -17,8 +17,8 @@ emit_command = function(_command) {
 handle_command = function(_command) {
 	
 	if (ds_map_exists(handled_commands, _command.type)) // if needs to handle command type
-		handled_commands[?  _command.type]() // execute handler function
+		handled_commands[?  _command.type](_command) // execute handler function, passing command with it
 		
-	emit(_command) // bubble up
+	emit_command(_command) // bubble up
 
 }
