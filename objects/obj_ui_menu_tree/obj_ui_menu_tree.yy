@@ -3,13 +3,14 @@
   "%Name":"obj_ui_menu_tree",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":64,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"obj_ui_menu_tree",
   "overriddenProperties":[],
   "parent":{
-    "name":"menu",
-    "path":"folders/Code/src/2_MenuLayer/menu.yy",
+    "name":"ui_menu",
+    "path":"folders/Code/lib/ui/ui_menu.yy",
   },
   "parentObjectId":null,
   "persistent":true,

@@ -6,24 +6,27 @@ active = false // whether menu can be interacted with
 
 /// @function draw()
 /// @description Draw this menu
-function draw() {
+/// @context obj_ui_menu
+draw = function() {
 	for (var i = 0; i < ds_list_size(windows); i ++)
 		windows[|i].draw()
 }
 
 /// @function wake_up()
-/// @description Wake up this menu, i.e. activate its main window
-function wake_up() {
+/// @description Wake up this menu, i.e. activate its windows
+/// @context obj_ui_menu
+wake_up = function() {
 	active = true
-	if (ds_list_size(windows) > 0)
-		obj_ui.set_active_window(windows[|0])
+	for (var i = 0; i < ds_list_size(windows); i ++)
+		windows[|i].active = true
 }
 
 /// @description Make menu inactive
 /// @context obj_ui_menu
 sleep = function() {
 	active = false
-	// TODO: implement that windows become inactive
+	for (var i = 0; i < ds_list_size(windows); i ++)
+		windows[|i].active = false
 }
 
 /// @description Notify menu tree to go back to parent

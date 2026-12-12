@@ -7,7 +7,9 @@ global.viewport_w = global.width
 global.viewport_h = global.height
 surface_resize(application_surface, global.width, global.height)
 window_set_fullscreen(true)
-alarm[0] = 1 // set timer for kicking off UI, delay is needed for application surface to update
+
+// Set timer for kicking off UI controller, delay is needed for application surface to update
+alarm[0] = 1 
 
 // Randomization
 randomize() // set seed to random value
