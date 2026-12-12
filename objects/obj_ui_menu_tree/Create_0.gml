@@ -4,7 +4,7 @@ menu = undefined // current menu we're at, navigation happens by going to child 
 
 // Initialize menu tree at main menu
 menu = create_ui(0, 0, obj_ui_menu_main)
-menu.pipeline_parent = id
+menu.command_pipeline_parent = id
 menu.wake_up() 
 
 /// @function new_root(_root_menu)
@@ -18,7 +18,7 @@ new_root = function(_root_menu_index) {
 		instance_destroy()
 
 	menu = create_ui(0, 0, _root_menu_index)
-	menu.pipeline_parent = id
+	menu.command_pipeline_parent = id
 	menu.wake_up()
 	
 }
@@ -36,7 +36,7 @@ step_in = function(_child_menu_index) {
 	var _child;
 	if (!ds_map_exists(menu.children, _child_menu_index)) {
 		_child = create_ui(0, 0, _child_menu_index)
-		_child.pipeline_parent = id
+		_child.command_pipeline_parent = id
 		_child.parent = menu // remember parent
 	} else {
 		_child = menu.children[?_child_menu_index]
