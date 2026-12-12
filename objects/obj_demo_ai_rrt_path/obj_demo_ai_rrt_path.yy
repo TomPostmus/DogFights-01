@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"demo_ai_rrt_path",
-    "path":"folders/Code/debug/demo/demo_ai_rrt_path.yy",
+    "path":"folders/Code/debug/demo/demos_engine_layer/demo_ai_rrt_path.yy",
   },
   "parentObjectId":{
     "name":"obj_demo_engine_layer",

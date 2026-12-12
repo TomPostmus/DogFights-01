@@ -1,4 +1,5 @@
 /// @description This demo parent object creates a demo with a certain obj_lobby and obj_game
+// TODO: rename to obj_demo_lobby
 
 // Inherit the parent event
 event_inherited();

@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"demo_ai_astar_path",
-    "path":"folders/Code/debug/demo/demo_ai_astar_path.yy",
+    "path":"folders/Code/debug/demo/demos_engine_layer/demo_ai_astar_path.yy",
   },
   "parentObjectId":{
     "name":"obj_demo_engine_layer",

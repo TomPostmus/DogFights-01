@@ -4,7 +4,7 @@ ui_window_create_exit_button()
 
 backg_colour = $FF10A348
 
-var button = create_ui(0, 0, obj_ui_button);
+var button = create_ui(0, 0, obj_ui_element_button);
 button.width = 60
 button.height = 20
 button.left = 400 - button.width

@@ -8,8 +8,8 @@
   "name":"obj_demo_engine_layer",
   "overriddenProperties":[],
   "parent":{
-    "name":"demo",
-    "path":"folders/Code/debug/demo.yy",
+    "name":"demos_engine_layer",
+    "path":"folders/Code/debug/demo/demos_engine_layer.yy",
   },
   "parentObjectId":{
     "name":"obj_demo",

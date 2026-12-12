@@ -8,8 +8,8 @@
   "name":"obj_demo_ui",
   "overriddenProperties":[],
   "parent":{
-    "name":"demo",
-    "path":"folders/Code/debug/demo.yy",
+    "name":"demos_ui",
+    "path":"folders/Code/debug/demo/demos_ui.yy",
   },
   "parentObjectId":{
     "name":"obj_demo",

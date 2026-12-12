@@ -25,7 +25,7 @@ margin = 10
 button_h = 70 // height of buttons
 button_y = 0 // accumulated y position
 function add_button() {
-	var _button = create_ui(0, 0, obj_ui_button)
+	var _button = create_ui(0, 0, obj_ui_element_button)
 	_button.width = 400 - margin * 2
 	_button.height = button_h
 	_button.text_font = ft_menu_title

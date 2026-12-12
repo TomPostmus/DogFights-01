@@ -8,8 +8,8 @@
   "name":"obj_ui_gamemodedescription",
   "overriddenProperties":[],
   "parent":{
-    "name":"ui_elements",
-    "path":"folders/Code/lib/ui/ui_elements.yy",
+    "name":"elements",
+    "path":"folders/Legacy/OldUI/elements.yy",
   },
   "parentObjectId":null,
   "persistent":true,

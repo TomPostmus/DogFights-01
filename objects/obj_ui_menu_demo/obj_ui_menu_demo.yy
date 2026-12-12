@@ -1,17 +1,13 @@
 {
   "$GMObject":"",
   "%Name":"obj_ui_menu_demo",
-  "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":12,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-  ],
+  "eventList":[],
   "managed":true,
   "name":"obj_ui_menu_demo",
   "overriddenProperties":[],
   "parent":{
-    "name":"menu",
-    "path":"folders/Code/src/2_MenuLayer/menu.yy",
+    "name":"demos_ui",
+    "path":"folders/Code/debug/demo/demos_ui.yy",
   },
   "parentObjectId":{
     "name":"obj_ui_menu",

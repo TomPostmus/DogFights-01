@@ -8,8 +8,8 @@
   "name":"obj_demo_game_teambattle_test_room",
   "overriddenProperties":[],
   "parent":{
-    "name":"demo",
-    "path":"folders/Code/debug/demo.yy",
+    "name":"demos_lobby",
+    "path":"folders/Code/debug/demo/demos_lobby.yy",
   },
   "parentObjectId":{
     "name":"obj_demo_game",

@@ -1,5 +1,5 @@
 function ui_window_red_primary_button() {
-	var button = create_ui(0, 0, obj_ui_button)
+	var button = create_ui(0, 0, obj_ui_element_button)
 	button.colour = WINDOW_RED_PRIMCOLOUR
 	button.colour_hover = WINDOW_RED_PRIMCOLOUR_HOVER
 	button.colour_click = WINDOW_RED_PRIMCOLOUR_CLICK
