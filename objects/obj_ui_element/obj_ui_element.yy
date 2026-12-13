@@ -14,8 +14,8 @@
     "path":"folders/Code/lib/ui/ui_elements.yy",
   },
   "parentObjectId":{
-    "name":"obj_ui_pipeline_node",
-    "path":"objects/obj_ui_pipeline_node/obj_ui_pipeline_node.yy",
+    "name":"obj_ui_command_pipeline_node",
+    "path":"objects/obj_ui_command_pipeline_node/obj_ui_command_pipeline_node.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,
