@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"sc_ui_shape",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"sc_ui_shape",
+  "parent":{
+    "name":"ui",
+    "path":"folders/Code/lib/ui.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

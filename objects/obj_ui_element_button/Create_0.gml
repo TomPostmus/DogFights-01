@@ -1,10 +1,9 @@
+/// @description
 event_inherited()
 
-shape = "rectangle"
-corner_size = 0
-
-width = 100
-height = 20
+shape_border = new UIShapeRectangleCornersSnipped(width, height, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+shape_inner_border = new UIShapeRectangleCornersSnipped(width-2, height-2, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+shape_background = new UIShapeRectangleCornersSnipped(width, height, false, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 
 active = true
 subfocus = true
@@ -49,6 +48,55 @@ icon = -1
 /// @description Draw the button
 /// @context obj_ui_button
 draw = function() {
+
+	//States
+	var _border_colour, _backg_colour, _text_colour, _secborder_colour;
+	if (!active) {
+		_backg_colour = colour_inactive
+		_border_colour = border_inactive_colour
+		_text_colour = text_inactive_colour
+		_secborder_colour = secborder_inactive_colour
+	} else if (click) {
+		_backg_colour = colour_click
+		_border_colour = border_click_colour
+		_text_colour = text_click_colour
+		_secborder_colour = secborder_click_colour
+	} else if (hover) {
+		_backg_colour = colour_hover
+		_border_colour = border_hover_colour
+		_text_colour = text_hover_colour
+		_secborder_colour = secborder_hover_colour
+	} else {
+		_backg_colour = colour
+		_border_colour = border_colour
+		_text_colour = text_colour
+		_secborder_colour = secborder_colour
+	}
+	
+	draw_set_colour(_backg_colour)
+	shape_background.draw(x, y)
+	
+	draw_set_colour(_secborder_colour)
+	shape_inner_border.draw(x+1, y+1)
+	
+	draw_set_colour(_border_colour)
+	shape_border.draw(x, y)
+	
+	// Draw text
+	// TODO: create child text element for buttons and let that handle text drawing
+	draw_set_font(text_font)
+	draw_set_alpha(text_alpha)
+	draw_set_valign(fa_middle)
+	draw_set_colour(_text_colour)
+	draw_set_halign(fa_center)
+	draw_text(ceil(x + width/2 + text_h_offset), ceil(y + height/2 + text_v_offset), text)
+	draw_set_halign(fa_left)
+	draw_set_alpha(1)
+	draw_set_valign(fa_top)
+
+}
+
+draw_old = function() {
 	
 	var _border_colour, _backg_colour, _text_colour, _secborder_colour;
 

@@ -422,6 +422,7 @@
     {"id":{"name":"run_multiple_shells","path":"scripts/run_multiple_shells/run_multiple_shells.yy",},},
     {"id":{"name":"sc_lobby_configuration","path":"scripts/sc_lobby_configuration/sc_lobby_configuration.yy",},},
     {"id":{"name":"sc_ui_command","path":"scripts/sc_ui_command/sc_ui_command.yy",},},
+    {"id":{"name":"sc_ui_shape","path":"scripts/sc_ui_shape/sc_ui_shape.yy",},},
     {"id":{"name":"sc_ui_window_utils","path":"scripts/sc_ui_window_utils/sc_ui_window_utils.yy",},},
     {"id":{"name":"send_buffer_tcp","path":"scripts/send_buffer_tcp/send_buffer_tcp.yy",},},
     {"id":{"name":"send_buffer_udp","path":"scripts/send_buffer_udp/send_buffer_udp.yy",},},
