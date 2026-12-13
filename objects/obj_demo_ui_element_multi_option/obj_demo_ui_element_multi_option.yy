@@ -9,8 +9,11 @@
     "name":"demos_ui",
     "path":"folders/Code/debug/demo/demos_ui.yy",
   },
-  "parentObjectId":null,
-  "persistent":false,
+  "parentObjectId":{
+    "name":"obj_demo_ui",
+    "path":"objects/obj_demo_ui/obj_demo_ui.yy",
+  },
+  "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
   "physicsFriction":0.2,

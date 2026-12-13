@@ -12,7 +12,10 @@
     "name":"ui_elements",
     "path":"folders/Code/lib/ui/ui_elements.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_ui_element",
+    "path":"objects/obj_ui_element/obj_ui_element.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

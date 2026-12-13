@@ -1,13 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"obj_ui_menu_demo",
-  "eventList":[],
+  "%Name":"obj_ui_menu_demo_overlay",
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
-  "name":"obj_ui_menu_demo",
+  "name":"obj_ui_menu_demo_overlay",
   "overriddenProperties":[],
   "parent":{
-    "name":"demos_ui",
-    "path":"folders/Code/debug/demo/demos_ui.yy",
+    "name":"demo",
+    "path":"folders/Code/debug/demo.yy",
   },
   "parentObjectId":{
     "name":"obj_ui_menu",

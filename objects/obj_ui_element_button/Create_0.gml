@@ -1,3 +1,5 @@
+event_inherited()
+
 shape = "rectangle"
 corner_size = 0
 
