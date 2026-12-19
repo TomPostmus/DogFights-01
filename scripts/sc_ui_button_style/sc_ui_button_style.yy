@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"sc_ui_button_style",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"sc_ui_button_style",
+  "parent":{
+    "name":"ui_elements",
+    "path":"folders/Code/lib/ui/ui_elements.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

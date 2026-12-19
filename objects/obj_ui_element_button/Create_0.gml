@@ -1,6 +1,23 @@
 /// @description
 event_inherited()
 
+// Attributes
+style_groups = ["button", "italian"]
+attributes = {
+
+	border_colour: c_black,
+	border_inner_colour: c_grey,
+	background_colour_: c_white,
+	text_colour: c_black,
+	hover_colour: c_white,
+	hover_alpha: 0.2,
+	hover_shape: "circle",
+	click_colour: c_white,
+	click_alpha: 0.2,
+	click_shape: "circle"
+
+}
+
 shape_border = new UIShapeRectangleCornersSnipped(width, height, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 shape_inner_border = new UIShapeRectangleCornersSnipped(width-2, height-2, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 shape_background = new UIShapeRectangleCornersSnipped(width, height, false, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
