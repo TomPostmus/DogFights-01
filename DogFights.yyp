@@ -679,6 +679,7 @@
     {"id":{"name":"spr_ui_map_ijsmap","path":"sprites/spr_ui_map_ijsmap/spr_ui_map_ijsmap.yy",},},
     {"id":{"name":"spr_ui_map_josephsfarm_icon","path":"sprites/spr_ui_map_josephsfarm_icon/spr_ui_map_josephsfarm_icon.yy",},},
     {"id":{"name":"spr_ui_map_josephsfarm","path":"sprites/spr_ui_map_josephsfarm/spr_ui_map_josephsfarm.yy",},},
+    {"id":{"name":"spr_ui_slider_mock","path":"sprites/spr_ui_slider_mock/spr_ui_slider_mock.yy",},},
     {"id":{"name":"spr_usp_grip_turnside","path":"sprites/spr_usp_grip_turnside/spr_usp_grip_turnside.yy",},},
     {"id":{"name":"spr_usp_gripless_leveractionside","path":"sprites/spr_usp_gripless_leveractionside/spr_usp_gripless_leveractionside.yy",},},
     {"id":{"name":"spr_usp_gripless_turnside","path":"sprites/spr_usp_gripless_turnside/spr_usp_gripless_turnside.yy",},},
