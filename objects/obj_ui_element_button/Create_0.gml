@@ -19,20 +19,61 @@ attributes = {
 }
 // TODO: this does not do anything yet, remove for now?
 
-shape_border = new UIShapeRectangleCornersSnipped(width, height, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
-shape_inner_border = new UIShapeRectangleCornersSnipped(width-2, height-2, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
-shape_background = new UIShapeRectangleCornersSnipped(width, height, false, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+shape_border = new UIShapeRectangleCornersSnipped(width-1, height-1, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+shape_inner_border = new UIShapeRectangleCornersSnipped(width-3, height-3, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+shape_background = new UIShapeRectangleCornersSnipped(width-1, height-1, false, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
+
+MouseCircle = function(_x, _y, _button_context) constructor {
+	
+	alpha = 0
+	radius = 10
+	x = _x
+	y = _y
+	
+	state = "grow"
+	radius_max = sqrt(sqr(_button_context.width) + sqr(_button_context.height))
+	alpha_max = _button_context.attributes.hover_alpha
+	destroy_flag = false // flag if circle has faded and can be cleaned up
+	
+	// TODO: add JSDoc
+	update = function() {
+		
+		radius += 3
+		radius = min(radius, radius_max)
+		
+		if (state == "grow") {
+			alpha += 0.01
+			alpha = min(alpha, alpha_max)
+		} else if (state == "fade") {
+			alpha -= 0.01
+			alpha = max(0, alpha)
+			
+			if (alpha == 0)
+				destroy_flag = true
+		}
+		
+	}
+	
+	draw = function() {
+		draw_set_alpha(alpha)
+		draw_circle(x, y, radius, false)	
+		draw_set_alpha(1)	
+	}
+	
+	fade = function() {
+		state = "fade"
+	}
+	
+}
+
+mouse_circles = []
+hover_circle_weak_ref = undefined // current hover circle we are tracking
 
 active = true
 subfocus = true
-hover = false
-click = false
-clicked = false
-
 clicked_callback = undefined
 
 border_alpha = 1
-alpha = 1
 secborder_alpha = 1
 text_alpha = 1
 
@@ -69,37 +110,55 @@ text_inactive_colour = c_black
 draw = function(_parent_x, _parent_y) {
 
 	//States
-	var _border_colour, _backg_colour, _text_colour, _secborder_colour;
-	if (!active) {
-		_backg_colour = colour_inactive
-		_border_colour = border_inactive_colour
-		_text_colour = text_inactive_colour
-		_secborder_colour = secborder_inactive_colour
-	} else if (click) {
-		_backg_colour = colour_click
-		_border_colour = border_click_colour
-		_text_colour = text_click_colour
-		_secborder_colour = secborder_click_colour
-	} else if (hover) {
-		_backg_colour = colour_hover
-		_border_colour = border_hover_colour
-		_text_colour = text_hover_colour
-		_secborder_colour = secborder_hover_colour
-	} else {
-		_backg_colour = colour
-		_border_colour = border_colour
-		_text_colour = text_colour
-		_secborder_colour = secborder_colour
-	}
+	//var _border_colour, _backg_colour, _text_colour, _secborder_colour;
+	//if (!active) {
+	//	_backg_colour = colour_inactive
+	//	_border_colour = border_inactive_colour
+	//	_text_colour = text_inactive_colour
+	//	_secborder_colour = secborder_inactive_colour
+	//} else if (click) {
+	//	_backg_colour = colour_click
+	//	_border_colour = border_click_colour
+	//	_text_colour = text_click_colour
+	//	_secborder_colour = secborder_click_colour
+	//} else if (hover) {
+	//	_backg_colour = colour_hover
+	//	_border_colour = border_hover_colour
+	//	_text_colour = text_hover_colour
+	//	_secborder_colour = secborder_hover_colour
+	//} else {
+	//	_backg_colour = colour
+	//	_border_colour = border_colour
+	//	_text_colour = text_colour
+	//	_secborder_colour = secborder_colour
+	//}	
 	
-	draw_set_colour(_backg_colour)
-	shape_background.draw(_parent_x + x, _parent_y + y)
+	// Draw to button surface
+	if (!surface_exists(surface))
+		surface = surface_create(width, height) // recreate if doesn't exist
+
+	surface_set_target(surface)
+
+		draw_clear_alpha(c_white, 0) // clear surface
 	
-	draw_set_colour(_secborder_colour)
-	shape_inner_border.draw(_parent_x + x+1, _parent_y + y+1)
+		// Draw background
+		draw_set_colour(colour)
+		shape_background.draw(0, 0)
 	
-	draw_set_colour(_border_colour)
-	shape_border.draw(_parent_x + x, _parent_y + y)
+		// Draw mouse circles
+		for (var i = 0; i < array_length(mouse_circles); i ++)
+			mouse_circles[i].draw()
+	
+		// Draw borders
+		draw_set_colour(secborder_colour)
+		shape_inner_border.draw(2, 2)
+		draw_set_colour(border_colour)
+		shape_border.draw(1, 1)
+		
+	surface_reset_target()
+	
+	// Draw button surface
+	draw_surface(surface, _parent_x + x, _parent_y + y)
 	
 	// Draw text
 	text.draw(_parent_x + x, _parent_y + y)

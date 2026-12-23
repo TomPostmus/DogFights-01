@@ -267,6 +267,7 @@
     {"id":{"name":"obj_ui_cycle","path":"objects/obj_ui_cycle/obj_ui_cycle.yy",},},
     {"id":{"name":"obj_ui_dropdown","path":"objects/obj_ui_dropdown/obj_ui_dropdown.yy",},},
     {"id":{"name":"obj_ui_element_button","path":"objects/obj_ui_element_button/obj_ui_element_button.yy",},},
+    {"id":{"name":"obj_ui_element_switch_button","path":"objects/obj_ui_element_switch_button/obj_ui_element_switch_button.yy",},},
     {"id":{"name":"obj_ui_element_text","path":"objects/obj_ui_element_text/obj_ui_element_text.yy",},},
     {"id":{"name":"obj_ui_element","path":"objects/obj_ui_element/obj_ui_element.yy",},},
     {"id":{"name":"obj_ui_gamemodedescription","path":"objects/obj_ui_gamemodedescription/obj_ui_gamemodedescription.yy",},},

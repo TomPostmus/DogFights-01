@@ -2,6 +2,7 @@
 event_inherited()
 
 elements = ds_list_create() // (sub)elements of this element
+surface = surface_create(width, height)
 
 /// @description Gets the absolute position element, for example relative to where it is nested
 /// @returns [real, real] A tuple (array of size 2) containing x and y position
