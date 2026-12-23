@@ -1,7 +1,6 @@
 /// @param display_x_pos
 /// @param display_y_pos
-// TODO: rename to window to display coordinates? I accidentally renamed it to sc_ui_window_utils
-function sc_ui_window_utils() {
+function window_to_gui_coordinates() {
 
 	var x_pos = argument[0];
 	var y_pos = argument[1];
