@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"obj_demo_game",
+  "%Name":"obj_demo_lobby",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_demo_game",
+  "name":"obj_demo_lobby",
   "overriddenProperties":[],
   "parent":{
     "name":"demos_lobby",

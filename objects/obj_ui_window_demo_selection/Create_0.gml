@@ -12,8 +12,8 @@ demo_object_indices = [ // demo list
 	obj_demo_engine_layer_ai_astar_path, 
 	obj_demo_ai_rrt_path, 
 	obj_demo_ai_rrt_grid_path_field, 
-	obj_demo_game_josephs_farm_teambattle,
-	obj_demo_game_teambattle_test_room,
+	obj_demo_lobby_josephs_farm_teambattle,
+	obj_demo_lobby_teambattle_test_room,
 	obj_demo_engine_layer_start_spawn_characters,
 	obj_demo_ui_element_multi_option
 ]
@@ -46,7 +46,7 @@ for (var i = 0; i < array_length(demo_object_indices); i ++) {
 		
 		})
 
-	} else if (object_is_ancestor(demo_object_indices[i], obj_demo_game)
+	} else if (object_is_ancestor(demo_object_indices[i], obj_demo_lobby)
 			|| object_is_ancestor(demo_object_indices[i], obj_demo_engine_layer)) {
 			
 		_button.clicked_callback = method(_button, function() {

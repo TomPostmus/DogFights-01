@@ -8,6 +8,6 @@ event_inherited();
 /// @context obj_demo_ui
 function start() {
 
-	// TODO: remove? What should UI demo parent do generically?
+	return;
 
 }
