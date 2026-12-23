@@ -1,4 +1,0 @@
-// Inherit the parent event
-event_inherited();
-
-ds_list_destroy(demo_buttons)

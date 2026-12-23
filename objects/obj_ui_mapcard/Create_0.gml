@@ -34,7 +34,7 @@ secborder_click_colour = c_aqua
 secborder_inactive_colour = c_gray
 
 
-exit_button = create_ui(x, y, obj_ui_button)
+exit_button = create_ui(x, y, obj_ui_element_button)
 exit_button.width = header_height
 exit_button.height = header_height+1
 exit_button.icon = spr_ui_icon_exitwindow

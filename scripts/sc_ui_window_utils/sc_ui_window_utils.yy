@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"sc_ui_window_utils",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"sc_ui_window_utils",
+  "parent":{
+    "name":"ui_window",
+    "path":"folders/Code/lib/ui/ui_window.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

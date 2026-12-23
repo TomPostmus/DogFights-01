@@ -1,6 +1,13 @@
 /// @description This demo parent object creates a UI demo
-// TODO: implement
 
 // Inherit the parent event
 event_inherited();
 
+/// @function start()
+/// @description 
+/// @context obj_demo_ui
+function start() {
+
+	return;
+
+}

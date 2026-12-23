@@ -1,5 +1,5 @@
 function ui_window_create_exit_button() {
-	exit_button = create_ui(x, y, obj_ui_button)
+	exit_button = create_ui(x, y, obj_ui_element_button)
 	exit_button.width = header_height
 	exit_button.height = header_height
 	exit_button.icon = spr_ui_icon_exitwindow

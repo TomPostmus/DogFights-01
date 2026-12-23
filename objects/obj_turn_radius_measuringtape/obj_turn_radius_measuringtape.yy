@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"misc",
-    "path":"folders/Code/src/utils/misc.yy",
+    "path":"folders/Code/lib/utils/misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,

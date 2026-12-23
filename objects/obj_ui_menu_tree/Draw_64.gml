@@ -1,0 +1,2 @@
+if (menu)
+	menu.draw()

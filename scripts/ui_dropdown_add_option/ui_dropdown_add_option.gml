@@ -7,7 +7,7 @@ function ui_dropdown_add_option() {
 	var option_text = argument[1];
 	var option_icon = argument[2];
 
-	var option = create_ui(0, 0, obj_ui_button)
+	var option = create_ui(0, 0, obj_ui_element_button)
 	option.text = option_text
 	option.icon = option_icon
 

@@ -6,7 +6,7 @@
   "name":"test_powerlaw_weighting",
   "parent":{
     "name":"utils",
-    "path":"folders/Code/test/player_ai/planning_layers/utils.yy",
+    "path":"folders/Code/debug/automated_tests/src_tests/player_ai/planning_layers/utils.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

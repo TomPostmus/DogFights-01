@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"test_obj_ui_element",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"test_obj_ui_element",
+  "parent":{
+    "name":"ui",
+    "path":"folders/Code/debug/automated_tests/lib_tests/ui.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

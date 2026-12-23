@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"settings",
-    "path":"folders/Code/src/settings.yy",
+    "path":"folders/Code/src/1_ApplicationLayer/settings.yy",
   },
   "parentObjectId":null,
   "persistent":true,

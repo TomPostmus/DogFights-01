@@ -1,45 +1,55 @@
+event_inherited()
+
 parent = undefined // parent menu which it can go back to
 children = ds_map_create() // map from object_index of a obj_menu to the instance created of that object
 windows = ds_list_create()
 
 active = false // whether menu can be interacted with
 
-/// @function draw()
-/// @description Draw this menu
-function draw() {
-	for (var i = 0; i < ds_list_size(windows); i ++)
-		windows[|i].draw()
-}
-
 /// @function wake_up()
-/// @description Wake up this menu, i.e. activate its main window
-function wake_up() {
+/// @description Wake up this menu, i.e. activate its windows
+/// @context obj_ui_menu
+wake_up = function() {
 	active = true
-	if (ds_list_size(windows) > 0)
-		obj_ui.set_active_window(windows[|0])
+	for (var i = 0; i < ds_list_size(windows); i ++)
+		windows[|i].active = true
 }
 
 /// @description Make menu inactive
 /// @context obj_ui_menu
 sleep = function() {
 	active = false
-	// TODO: implement that windows become inactive
+	for (var i = 0; i < ds_list_size(windows); i ++)
+		windows[|i].active = false
 }
 
-/// @description Notify menu tree to go back to parent
+/// @description Add window to windows list
+/// @param {obj_ui_window} window The window to add
 /// @context obj_ui_menu
-go_back = function() {
-	obj_ui_menu_tree.notify_on_go_back()
+add_window = function(_window) {
+
+	ds_list_add(windows, _window)
+	_window.pipeline_parent = id // set pipeline parent
+
 }
 
-/// @description Notify menu tree to step into child menu
+/// @description Remove window from windows list
+/// @param {obj_ui_window} window The window to remove
 /// @context obj_ui_menu
-step_in = function(_child_menu_index) {
-	obj_ui_menu_tree.notify_on_step_in(_child_menu_index)
+remove_window = function(_window) {
+
+	var _list_i = ds_list_find_index(windows, _window)
+	if (_list_i == -1)
+		show_error("Could not remove window that is not part of menu's window list.", true)
+		
+	ds_list_delete(windows, _list_i)
+
 }
 
-/// @description Notify menu tree to create a new root menu
+/// @function draw()
+/// @description Draw the windows belonging to this menu
 /// @context obj_ui_menu
-new_root = function(_root_menu_index) {
-	obj_ui_menu_tree.notify_on_new_root(_root_menu_index)
+draw = function() {
+	for (var i = 0; i < ds_list_size(windows); i ++)
+		windows[|i].draw()
 }

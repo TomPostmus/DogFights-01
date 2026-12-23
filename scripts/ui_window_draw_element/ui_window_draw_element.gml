@@ -3,7 +3,7 @@ function ui_window_draw_element() {
 
 	var element = argument[0];
 
-	if (element.object_index == obj_ui_button || object_is_ancestor(element.object_index, obj_ui_button)) {
+	if (element.object_index == obj_ui_element_button || object_is_ancestor(element.object_index, obj_ui_element_button)) {
 		ui_button_draw(element)
 	} else if (element.object_index == obj_ui_line || object_is_ancestor(element.object_index, obj_ui_line)) {
 		ui_line_draw(element)

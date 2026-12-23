@@ -2,7 +2,7 @@ event_inherited()
 
 ui_window_create_exit_button()
 
-var button = create_ui(0, 0, obj_ui_button);
+var button = create_ui(0, 0, obj_ui_element_button);
 button.width = 60
 button.height = 20
 button.left = 400 - button.width
@@ -25,7 +25,7 @@ button.secborder_click_colour = c_black
 
 ui_window_add_element(button, width - 10 - button.width, height - 10 - button.height)
 
-var button = create_ui(0, 0, obj_ui_button);
+var button = create_ui(0, 0, obj_ui_element_button);
 button.width = 60
 button.height = 20
 button.left = 400 - button.width

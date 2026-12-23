@@ -6,7 +6,7 @@
   "name":"test_struct_functions",
   "parent":{
     "name":"utils",
-    "path":"folders/Code/test/utils.yy",
+    "path":"folders/Code/debug/automated_tests/lib_tests/utils.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

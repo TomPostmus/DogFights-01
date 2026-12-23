@@ -9,7 +9,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"httprequests",
-    "path":"folders/Code/src/networking/httprequests.yy",
+    "path":"folders/Legacy/networking/httprequests.yy",
   },
   "parentObjectId":null,
   "persistent":false,

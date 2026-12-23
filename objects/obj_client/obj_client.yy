@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"networking",
-    "path":"folders/Code/src/networking.yy",
+    "path":"folders/Legacy/networking.yy",
   },
   "parentObjectId":null,
   "persistent":true,

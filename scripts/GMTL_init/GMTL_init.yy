@@ -6,7 +6,7 @@
   "name":"GMTL_init",
   "parent":{
     "name":"Setup",
-    "path":"folders/Code/third_party_libraries/GMTL/Setup.yy",
+    "path":"folders/Code/lib/third_party_libraries/GMTL/Setup.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

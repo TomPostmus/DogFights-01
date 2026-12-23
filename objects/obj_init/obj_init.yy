@@ -10,8 +10,8 @@
   "name":"obj_init",
   "overriddenProperties":[],
   "parent":{
-    "name":"src",
-    "path":"folders/Code/src.yy",
+    "name":"1_ApplicationLayer",
+    "path":"folders/Code/src/1_ApplicationLayer.yy",
   },
   "parentObjectId":null,
   "persistent":true,

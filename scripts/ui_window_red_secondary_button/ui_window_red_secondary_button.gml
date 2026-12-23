@@ -1,5 +1,5 @@
 function ui_window_red_secondary_button() {
-	var button = create_ui(0, 0, obj_ui_button)
+	var button = create_ui(0, 0, obj_ui_element_button)
 	button.secborder_alpha = 0
 	button.colour = WINDOW_RED_SECCOLOUR
 	button.colour_hover = WINDOW_RED_SECCOLOUR_HOVER

@@ -34,10 +34,10 @@ text_font = ft_normal
 text_colour = c_black
 text_h_offset = 0
 
-button_up = create_ui(0, 0, obj_ui_button)
+button_up = create_ui(0, 0, obj_ui_element_button)
 button_up.icon = spr_ui_icon_dropdownarrow_white_up
 button_up.secborder_alpha = 0
-button_down = create_ui(0, 0, obj_ui_button)
+button_down = create_ui(0, 0, obj_ui_element_button)
 button_down.icon = spr_ui_icon_dropdownarrow_white
 button_down.secborder_alpha = 0
 

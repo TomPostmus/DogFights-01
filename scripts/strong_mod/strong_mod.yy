@@ -6,7 +6,7 @@
   "name":"strong_mod",
   "parent":{
     "name":"math",
-    "path":"folders/Code/src/utils/math.yy",
+    "path":"folders/Code/lib/utils/math.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

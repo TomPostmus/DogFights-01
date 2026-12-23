@@ -21,16 +21,16 @@ colour_click = c_gray
 border_click_colour = c_black
 secborder_click_colour = c_dkgray
 
-bar = create_ui(0, 0, obj_ui_button)
+bar = create_ui(0, 0, obj_ui_element_button)
 bar.width = width
 bar.height = 20
 
-button_up = create_ui(0, 0, obj_ui_button)
+button_up = create_ui(0, 0, obj_ui_element_button)
 button_up.width = width
 button_up.height = width
 button_up.shape = "triangle_up"
 
-button_down = create_ui(0, 0, obj_ui_button)
+button_down = create_ui(0, 0, obj_ui_element_button)
 button_down.width = width
 button_down.height = width
 button_down.shape = "triangle_down"

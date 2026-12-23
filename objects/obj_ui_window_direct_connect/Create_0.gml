@@ -61,7 +61,7 @@ game_field.text = "0"
 
 ui_window_add_element(game_field, width - game_field.width - 10, 100)
 
-connect_button = create_ui(0, 0, obj_ui_button)
+connect_button = create_ui(0, 0, obj_ui_element_button)
 connect_button.width = 70
 connect_button.height = 20
 connect_button.text = "Connect"
