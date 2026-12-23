@@ -15,7 +15,7 @@ suite(function() {
 			
 			expect(_window.add_element, [_element]).never().toThrow()
 			expect(ds_list_empty(_window.elements)).toBeFalsy()
-			expect(_element.command_pipeline_parent).toBe(_window) // expect window to be hooked to element
+			expect(_element.pipeline_parent).toBe(_window) // expect window to be hooked to element
 			
 			instance_destroy(_window)
 			instance_destroy(_element)

@@ -1,18 +1,20 @@
 {
   "$GMObject":"",
-  "%Name":"obj_ui_command_pipeline_node",
+  "%Name":"obj_ui_element_text",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":12,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_ui_command_pipeline_node",
+  "name":"obj_ui_element_text",
   "overriddenProperties":[],
   "parent":{
-    "name":"ui",
-    "path":"folders/Code/lib/ui.yy",
+    "name":"ui_elements",
+    "path":"folders/Code/lib/ui/ui_elements.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_ui_element",
+    "path":"objects/obj_ui_element/obj_ui_element.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

@@ -15,7 +15,7 @@ suite(function() {
 			
 			expect(_element1.add_element, [_element2]).never().toThrow()
 			expect(ds_list_empty(_element1.elements)).toBeFalsy()
-			expect(_element2.command_pipeline_parent).toBe(_element1) // expect element1 to be hooked to element2
+			expect(_element2.pipeline_parent).toBe(_element1) // expect element1 to be hooked to element2
 			
 			instance_destroy(_element1)
 			instance_destroy(_element2)

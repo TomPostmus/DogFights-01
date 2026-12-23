@@ -4,7 +4,6 @@ active = false
 click_outside = false
 
 elements = ds_list_create() // elements of this window
-element_positions = ds_map_create()
 
 // Colours
 border_colour = WINDOW_GREEN_COLOUR
@@ -40,13 +39,20 @@ corner_size = 30 // size of the snipped part
 vertices_border = undefined // list of tuples that are the vertices of the window border, defined in linestrip order
 vertices_backg = undefined // list of tuples that are the vertices of the window background, defined in triangle list order
 
+/// @description Gets the absolute position of window
+/// @returns [real, real] A tuple (array of size 2) containing x and y position
+/// @context obj_ui_window
+get_absolute_position = function() {
+	return [x, y]
+}
+
 /// @description Add element to elements list
 /// @param {obj_ui_element} element The element to add
 /// @context obj_ui_window
 add_element = function(_element) {
 	
 	ds_list_add(elements, _element)
-	_element.command_pipeline_parent = id // set command pipeline parent
+	_element.pipeline_parent = id // set pipeline parent
 
 }
 
@@ -277,13 +283,9 @@ draw = function() {
 
 	//Draw elements
 	for (var i = 0; i < ds_list_size(elements); i++) {
-		var element = elements[| i];
-		var coord = ds_map_exists(element_positions, element) ? element_positions[? element] : array_create(2, 0);
-		element.x = x + coord[0] // update position of element relative to window position
-		element.y = y + coord[1]
-	
+		var element = elements[| i];	
 		if (element != subfocus_element) {
-			element.draw()
+			element.draw(x, y)
 		}
 	}
 

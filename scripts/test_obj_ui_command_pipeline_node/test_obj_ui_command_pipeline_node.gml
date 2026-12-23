@@ -26,7 +26,7 @@ suite(function() {
 			// Arrange
 			var _node_lower = create(0, 0, obj_ui_command_pipeline_node)
 			var _node_upper = create(0, 0, obj_ui_command_pipeline_node) // node higher up the pipeline
-			_node_lower.command_pipeline_parent = _node_upper
+			_node_lower.pipeline_parent = _node_upper
 			
 			_node_upper.emit_command_spy = spy(function () {return;}) // spy around empty function
 			_node_upper.emit_command = method(_node_upper, function (_command) { // override emit_command() of upper node with func that calls spy with command

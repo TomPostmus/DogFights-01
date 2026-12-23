@@ -9,12 +9,12 @@
   "name":"obj_ui_menu_tree",
   "overriddenProperties":[],
   "parent":{
-    "name":"ui_menu",
-    "path":"folders/Code/lib/ui/ui_menu.yy",
+    "name":"ui",
+    "path":"folders/Code/lib/ui.yy",
   },
   "parentObjectId":{
-    "name":"obj_ui_command_pipeline_node",
-    "path":"objects/obj_ui_command_pipeline_node/obj_ui_command_pipeline_node.yy",
+    "name":"obj_ui_pipeline_node",
+    "path":"objects/obj_ui_pipeline_node/obj_ui_pipeline_node.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,

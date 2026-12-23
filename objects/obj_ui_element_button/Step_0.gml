@@ -4,7 +4,8 @@ if (active && subfocus) {
 	click = false
 	clicked = false
 	var mouse = sc_ui_window_utils(window_mouse_get_x(), window_mouse_get_y())
-	if (point_in_rectangle(mouse[0], mouse[1], x, y, x + width, y + height-1)) {
+	var absolute_position = get_absolute_position()
+	if (shape_background.point_inside(absolute_position[0], absolute_position[1], mouse[0], mouse[1])) {
 		hover = true
 	}
 	

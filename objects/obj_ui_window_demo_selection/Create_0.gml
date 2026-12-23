@@ -31,7 +31,7 @@ demo_names = [ // corresponding names
 for (var i = 0; i < array_length(demo_object_indices); i ++) {
 	
 	var _button = add_button() // add button for demo
-	_button.text = demo_names[i]
+	_button.text.text = demo_names[i]
 	_button.demo_object_index = demo_object_indices[i] // pass demo object index to button
 	ds_list_add(demo_buttons, _button)
 	

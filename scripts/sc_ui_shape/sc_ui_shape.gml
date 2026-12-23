@@ -1,11 +1,18 @@
 function UIShapeRectangle() constructor {
 
 	draw = function() {
-	
+		show_error("Not implemented.", true)
 	}
 	
+	/// @description Query whether a point falls inside shape
+	/// @param {real} parent_x The x coordinate of the owning element
+	/// @param {real} parent_y The y coordinate of the owning element
+	/// @param {real} query_x The x coordinate the query point
+	/// @param {real} query_y The y coordinate the query point
+	/// @returns True if query point falls inside shape, false otherwise
+	/// @context UIShapeRectangleCornersSnipped
 	point_inside = function(_xp, _yp) {
-	
+		show_error("Not implemented.", true)
 	}
 
 }
@@ -125,8 +132,15 @@ function UIShapeRectangleCornersSnipped(_width, _height, _outline, _corner_size=
 		
 	}
 	
-	point_inside = function(_xp, _yp, _point_x, _point_y) {
-		return point_in_rectangle(_point_x, _point_y, _xp, _yp, _xp + width, _yp + height) // TODO: include snipped corners in checking point inclusion? :)
+	/// @description Query whether a point falls inside shape
+	/// @param {real} parent_x The x coordinate of the owning element
+	/// @param {real} parent_y The y coordinate of the owning element
+	/// @param {real} query_x The x coordinate the query point
+	/// @param {real} query_y The y coordinate the query point
+	/// @returns True if query point falls inside shape, false otherwise
+	/// @context UIShapeRectangleCornersSnipped
+	point_inside = function(_parent_x, _parent_y, _query_x, _query_y) {
+		return point_in_rectangle(_query_x, _query_y, _parent_x, _parent_y, _parent_x + width, _parent_y + height) // TODO: include snipped corners in checking point inclusion? :)
 	}
 
 }

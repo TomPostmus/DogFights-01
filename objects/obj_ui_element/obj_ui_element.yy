@@ -14,8 +14,8 @@
     "path":"folders/Code/lib/ui/ui_elements.yy",
   },
   "parentObjectId":{
-    "name":"obj_ui_command_pipeline_node",
-    "path":"objects/obj_ui_command_pipeline_node/obj_ui_command_pipeline_node.yy",
+    "name":"obj_ui_pipeline_node",
+    "path":"objects/obj_ui_pipeline_node/obj_ui_pipeline_node.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,
@@ -34,6 +34,7 @@
     {"$GMObjectProperty":"v2","%Name":"width","filters":[],"listItems":[],"multiselect":false,"name":"width","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"100","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"height","filters":[],"listItems":[],"multiselect":false,"name":"height","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"20","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"active","filters":[],"listItems":[],"multiselect":false,"name":"active","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"true","varType":3,},
+    {"$GMObjectProperty":"v2","%Name":"alpha","filters":[],"listItems":[],"multiselect":false,"name":"alpha","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"1","varType":0,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

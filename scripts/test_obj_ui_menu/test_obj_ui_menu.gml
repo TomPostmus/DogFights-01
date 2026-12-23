@@ -15,7 +15,7 @@ suite(function() {
 			
 			expect(_menu.add_window, [_window]).never().toThrow()
 			expect(ds_list_empty(_menu.windows)).toBeFalsy()
-			expect(_window.command_pipeline_parent).toBe(_menu) // expect menu to be hooked to window
+			expect(_window.pipeline_parent).toBe(_menu) // expect menu to be hooked to window
 			
 			instance_destroy(_menu)
 			instance_destroy(_window)

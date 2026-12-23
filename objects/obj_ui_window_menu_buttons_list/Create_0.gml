@@ -25,14 +25,13 @@ margin = 10
 button_h = 70 // height of buttons
 button_y = 0 // accumulated y position
 function add_button() {
-	var _button = create_ui(0, 0, obj_ui_element_button, {
+	var _button = create_ui(margin, 30 + margin + button_y, obj_ui_element_button, {
 		width: 400 - margin * 2,
 		height: button_h
 	})
-	_button.text_font = ft_menu_title
+	_button.text.font = ft_menu_title
 	
 	add_element(_button) // add to elements
-	element_positions[? _button] = [margin, 30 + margin + button_y]	
 	button_y += _button.height + margin // move accumulated y position down
 	
 	return _button

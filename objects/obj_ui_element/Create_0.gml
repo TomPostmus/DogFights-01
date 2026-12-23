@@ -1,9 +1,25 @@
 /// @description Parent object of UI elements
 event_inherited()
 
-persistent = true
-
 elements = ds_list_create() // (sub)elements of this element
+
+/// @description Gets the absolute position element, for example relative to where it is nested
+/// @returns [real, real] A tuple (array of size 2) containing x and y position
+/// @context obj_ui_element
+get_absolute_position = function() {
+	
+	var _nested_x = 0, _nested_y = 0
+	if (instance_exists(pipeline_parent)) {
+	
+		var _parent_position = pipeline_parent.get_absolute_position()
+		_nested_x = _parent_position[0]
+		_nested_y = _parent_position[1]
+		
+	}
+	
+	return [_nested_x + x, _nested_y + y]
+	
+}
 
 /// @description Add element to elements list
 /// @param {obj_ui_element} element The element to add
@@ -11,7 +27,7 @@ elements = ds_list_create() // (sub)elements of this element
 add_element = function(_element) {
 	
 	ds_list_add(elements, _element)
-	_element.command_pipeline_parent = id // set command pipeline parent
+	_element.pipeline_parent = id // set pipeline parent
 
 }
 

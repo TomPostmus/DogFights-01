@@ -17,6 +17,7 @@ attributes = {
 	click_shape: "circle"
 
 }
+// TODO: this does not do anything yet, remove for now?
 
 shape_border = new UIShapeRectangleCornersSnipped(width, height, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 shape_inner_border = new UIShapeRectangleCornersSnipped(width-2, height-2, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
@@ -50,21 +51,22 @@ colour_hover = c_white
 colour_click = c_gray
 colour_inactive = c_gray
 
-text = ""
-text_font = ft_normal
-text_h_offset = 0
-text_v_offset = 0
+text = create_ui(0, 0, obj_ui_element_text, {
+	width: other.width,
+	height: other.height
+})
+add_element(text)
 text_colour = c_black
 text_hover_colour = c_black
 text_click_colour = c_black
 text_inactive_colour = c_black
 
-icon = -1
-
 /// @function draw()
 /// @description Draw the button
-/// @context obj_ui_button
-draw = function() {
+/// @param {real} parent_x The x coordinate of the parent, relative to which to draw
+/// @param {real} parent_y The y coordinate of the parent, relative to which to draw
+/// @context obj_ui_element_button
+draw = function(_parent_x, _parent_y) {
 
 	//States
 	var _border_colour, _backg_colour, _text_colour, _secborder_colour;
@@ -91,28 +93,21 @@ draw = function() {
 	}
 	
 	draw_set_colour(_backg_colour)
-	shape_background.draw(x, y)
+	shape_background.draw(_parent_x + x, _parent_y + y)
 	
 	draw_set_colour(_secborder_colour)
-	shape_inner_border.draw(x+1, y+1)
+	shape_inner_border.draw(_parent_x + x+1, _parent_y + y+1)
 	
 	draw_set_colour(_border_colour)
-	shape_border.draw(x, y)
+	shape_border.draw(_parent_x + x, _parent_y + y)
 	
 	// Draw text
-	// TODO: create child text element for buttons and let that handle text drawing
-	draw_set_font(text_font)
-	draw_set_alpha(text_alpha)
-	draw_set_valign(fa_middle)
-	draw_set_colour(_text_colour)
-	draw_set_halign(fa_center)
-	draw_text(ceil(x + width/2 + text_h_offset), ceil(y + height/2 + text_v_offset), text)
-	draw_set_halign(fa_left)
-	draw_set_alpha(1)
-	draw_set_valign(fa_top)
+	text.draw(_parent_x + x, _parent_y + y)
 
 }
 
+// TODO: remove this once multiple shapes (e.g. triangles) can be draw in new code
+icon = -1
 draw_old = function() {
 	
 	var _border_colour, _backg_colour, _text_colour, _secborder_colour;

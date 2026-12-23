@@ -29,7 +29,7 @@ sleep = function() {
 add_window = function(_window) {
 
 	ds_list_add(windows, _window)
-	_window.command_pipeline_parent = id // set command pipeline parent
+	_window.pipeline_parent = id // set pipeline parent
 
 }
 
