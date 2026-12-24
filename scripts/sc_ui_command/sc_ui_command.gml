@@ -27,3 +27,10 @@ function UICommandMenuNewRoot(_menu_child_index) : UICommand() constructor {
 	type = UICOMMAND_TYPE.MENU_NEW_ROOT
 	menu_child_index = _menu_child_index
 }
+
+// TODO: idea: make start demo command such that demo can be started from menu?
+// Work out the framework for UI demos a bit better perhaps
+function UICommandStartDemo(_demo_object_index) : UICommand() constructor {
+	type = UICOMMAND_TYPE.MENU_STEP_IN // TODO: define type
+	demo_object_index = _demo_object_index
+}

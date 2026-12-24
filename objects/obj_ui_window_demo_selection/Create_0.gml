@@ -15,7 +15,7 @@ demo_object_indices = [ // demo list
 	obj_demo_lobby_josephs_farm_teambattle,
 	obj_demo_lobby_teambattle_test_room,
 	obj_demo_engine_layer_start_spawn_characters,
-	obj_demo_ui_element_multi_option
+	obj_demo_ui_elements
 ]
 demo_names = [ // corresponding names
 	"AI player A* path example",
@@ -24,7 +24,7 @@ demo_names = [ // corresponding names
 	"Joseph's Farm Teambattle",
 	"Test Room Teambattle",
 	"Team start spawn",
-	"UI Demo multi-option element"
+	"UI elements"
 ]
 
 // Add buttons for demos

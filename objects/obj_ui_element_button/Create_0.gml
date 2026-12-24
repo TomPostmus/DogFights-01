@@ -10,42 +10,55 @@ attributes = {
 	background_colour_: c_white,
 	text_colour: c_black,
 	hover_colour: c_white,
-	hover_alpha: 0.2,
+	hover_alpha: 0.6,
 	hover_shape: "circle",
-	click_colour: c_white,
+	click_colour: c_black,
 	click_alpha: 0.2,
 	click_shape: "circle"
 
 }
-// TODO: this does not do anything yet, remove for now?
+// TODO: this will be part of the smart styles inheritance system
 
 shape_border = new UIShapeRectangleCornersSnipped(width-1, height-1, true, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 shape_inner_border = new UIShapeRectangleCornersSnipped(width-3, height-3, true, corner_size-1, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 shape_background = new UIShapeRectangleCornersSnipped(width-1, height-1, false, corner_size, lt_snipped, rt_snipped, rb_snipped, lb_snipped)
 
-MouseCircle = function(_x, _y, _button_context) constructor {
+/// @description Constructor for rippling shape visible in button caused by mouse hovering or clicking
+/// @param {real} x The x coordinate in the button the shape starts at
+/// @param {real} y The y coordinate in the button the shape starts at
+/// @param {obj_ui_element_button} button_context The button
+/// @param {colour} colour The colour of the shape
+/// @param {real} alpha_max The maximum alpha value the shape reaches
+/// @context obj_ui_element_button
+MouseShape = function(_x, _y, _button_context, _colour, _alpha_max) constructor {
 	
 	alpha = 0
-	radius = 10
+	radius = 1
 	x = _x
 	y = _y
 	
-	state = "grow"
 	radius_max = sqrt(sqr(_button_context.width) + sqr(_button_context.height))
-	alpha_max = _button_context.attributes.hover_alpha
+	radius_growth_speed = 30 // TODO: make proportional to size
+	
+	colour = _colour
+	
+	alpha_max = _alpha_max
+	alpha_growth_speed = alpha_max / 14
+	
+	state = "grow"
 	destroy_flag = false // flag if circle has faded and can be cleaned up
 	
 	// TODO: add JSDoc
 	update = function() {
 		
-		radius += 3
+		radius += radius_growth_speed
 		radius = min(radius, radius_max)
 		
 		if (state == "grow") {
-			alpha += 0.01
+			alpha += alpha_growth_speed
 			alpha = min(alpha, alpha_max)
 		} else if (state == "fade") {
-			alpha -= 0.01
+			alpha -= alpha_growth_speed
 			alpha = max(0, alpha)
 			
 			if (alpha == 0)
@@ -56,6 +69,7 @@ MouseCircle = function(_x, _y, _button_context) constructor {
 	
 	draw = function() {
 		draw_set_alpha(alpha)
+		draw_set_colour(colour)
 		draw_circle(x, y, radius, false)	
 		draw_set_alpha(1)	
 	}
@@ -67,7 +81,8 @@ MouseCircle = function(_x, _y, _button_context) constructor {
 }
 
 mouse_circles = []
-hover_circle_weak_ref = undefined // current hover circle we are tracking
+hover_circle = undefined // current hover circle we are tracking
+click_circle = undefined // same for click circle
 
 active = true
 subfocus = true
@@ -108,30 +123,6 @@ text_inactive_colour = c_black
 /// @param {real} parent_y The y coordinate of the parent, relative to which to draw
 /// @context obj_ui_element_button
 draw = function(_parent_x, _parent_y) {
-
-	//States
-	//var _border_colour, _backg_colour, _text_colour, _secborder_colour;
-	//if (!active) {
-	//	_backg_colour = colour_inactive
-	//	_border_colour = border_inactive_colour
-	//	_text_colour = text_inactive_colour
-	//	_secborder_colour = secborder_inactive_colour
-	//} else if (click) {
-	//	_backg_colour = colour_click
-	//	_border_colour = border_click_colour
-	//	_text_colour = text_click_colour
-	//	_secborder_colour = secborder_click_colour
-	//} else if (hover) {
-	//	_backg_colour = colour_hover
-	//	_border_colour = border_hover_colour
-	//	_text_colour = text_hover_colour
-	//	_secborder_colour = secborder_hover_colour
-	//} else {
-	//	_backg_colour = colour
-	//	_border_colour = border_colour
-	//	_text_colour = text_colour
-	//	_secborder_colour = secborder_colour
-	//}	
 	
 	// Draw to button surface
 	if (!surface_exists(surface))

@@ -23,28 +23,46 @@ if (active && subfocus) {
 			_mouse[1] - _absolute_position[1]
 		]
 		
-		if (!hover_circle_weak_ref) {
-			var _hover_circle = new MouseCircle(
+		// Create hover shape on hover
+		if (!hover_circle) {
+			hover_circle = new MouseShape(
 				mouse_relative_position[0], 
 				mouse_relative_position[1], 
-				id
-			)
-			hover_circle_weak_ref = weak_ref_create(_hover_circle) // track mouse circle struct
-			array_push(mouse_circles, _hover_circle) // add to mouse circles array
-			if (array_length(mouse_circles) > 1)
-				var j = 0
+				id,
+				attributes.hover_colour,
+				attributes.hover_alpha
+			) // track mouse circle struct
+			hover_circle.alpha = 0.2 // give a little headstart in alpa
+			array_push(mouse_circles, hover_circle) // add to mouse circles array
 		}
 		
-		//if (mouse_check_button(mb_left))
+		// Create click shape on click
+		if (mouse_check_button_pressed(mb_left) && !click_circle) {
+			click_circle = new MouseShape(
+				mouse_relative_position[0], 
+				mouse_relative_position[1], 
+				id,
+				attributes.click_colour,
+				attributes.click_alpha
+			)
+			array_push(mouse_circles, click_circle) // add to mouse circles array
+		}
 		
-		//if (mouse_check_button_released(mb_left))
-		//	if (clicked_callback && is_method(clicked_callback))
-		//		method_call(clicked_callback)
-	}
+		if (mouse_check_button_released(mb_left))
+			if (clicked_callback && is_method(clicked_callback))
+				method_call(clicked_callback)
+	} else {
 	
-	if (!_mouse_inside && hover_circle_weak_ref) {
-		hover_circle_weak_ref.ref.fade()
-		hover_circle_weak_ref = undefined // stop tracking hover circle TODO: this removes the struct also from the mouse_circles list for some reason, fix that
+		if (hover_circle) {
+			hover_circle.fade()
+			hover_circle = undefined // stop tracking hover circle
+		}
+		
+		if (click_circle && !mouse_check_button(mb_left)) {
+			click_circle.fade()
+			click_circle = undefined
+		}
+		
 	}
 	
 }
